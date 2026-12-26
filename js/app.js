@@ -1,0 +1,217 @@
+(() => {
+  const data = window.PORTFOLIO_DATA;
+  const languages = data.translations;
+  const languageButtons = [...document.querySelectorAll("[data-language]")];
+  const tableBody = document.querySelector("#project-rows");
+  const map = document.querySelector("#terrain-map");
+  const mapFrame = document.querySelector("#map-frame");
+  const routesLayer = map.querySelector("[data-map-layer='links']");
+  const projectsLayer = map.querySelector("[data-map-layer='projects']");
+  const nearOutput = document.querySelector("#readout-near");
+  let language = "en";
+
+  try {
+    const saved = localStorage.getItem("arthur-portfolio-language");
+    if (saved === "en" || saved === "pt") language = saved;
+  } catch (_) {
+    // Language still works in private browsing modes that block storage.
+  }
+
+  const tr = (key) => languages[language][key] || key;
+  const localized = (value) => typeof value === "string" ? value : value[language];
+
+  function renderProjects() {
+    tableBody.innerHTML = data.projects.map((project) => `
+      <tr data-project-row="${project.id}">
+        <td data-label="${tr("colId")}" class="project-id">${project.id}</td>
+        <td data-label="${tr("colName")}"><a class="project-name" href="${project.url}" target="_blank" rel="noreferrer">${project.name}<span aria-hidden="true">↗</span></a></td>
+        <td data-label="${tr("colTech")}"><span class="tech-label">${project.tech}</span></td>
+        <td data-label="${tr("colDescription")}" class="project-description">${localized(project.description)}</td>
+        <td data-label="${tr("colLink")}"><a class="row-link" href="${project.url}" target="_blank" rel="noreferrer" aria-label="${tr("openProject")}: ${project.name}">↗</a></td>
+      </tr>`).join("");
+  }
+
+  function renderMapPins() {
+    routesLayer.replaceChildren();
+    projectsLayer.replaceChildren();
+    data.projects.forEach((project) => {
+      const route = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      route.setAttribute("d", `M501 264 Q ${(501 + project.x) / 2 + 20} ${(264 + project.y) / 2 - 24} ${project.x} ${project.y}`);
+      route.setAttribute("class", "map-route");
+      routesLayer.append(route);
+
+      const pin = document.createElementNS("http://www.w3.org/2000/svg", "a");
+      pin.setAttribute("href", project.url);
+      pin.setAttribute("target", "_blank");
+      pin.setAttribute("rel", "noreferrer");
+      pin.setAttribute("class", "map-pin");
+      pin.setAttribute("data-project-id", project.id);
+      pin.setAttribute("aria-label", `${project.id}: ${project.name}`);
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      title.textContent = `${project.id} / ${project.name}`;
+      const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      halo.setAttribute("cx", project.x);
+      halo.setAttribute("cy", project.y);
+      halo.setAttribute("r", "11");
+      halo.setAttribute("class", "pin-halo");
+      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dot.setAttribute("cx", project.x);
+      dot.setAttribute("cy", project.y);
+      dot.setAttribute("r", "3.4");
+      dot.setAttribute("class", "pin-dot");
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", project.x + 14);
+      label.setAttribute("y", project.y + 3);
+      label.setAttribute("class", "map-label project-label");
+      label.textContent = project.id;
+      pin.append(title, halo, dot, label);
+      projectsLayer.append(pin);
+    });
+  }
+
+  function renderTracks() {
+    document.querySelector("#track-grid").innerHTML = data.tracks.map((track) => `
+      <article class="track-card ${track.accent}">
+        <div class="track-card-top"><span>${track.number} / ${tr(track.key === "backend" ? "trackBackendLabel" : "trackQualityLabel")}</span><span class="track-dot"></span></div>
+        <h3>${localized(track.title)}</h3><p>${localized(track.body)}</p>
+        <div class="track-tags">${track.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+      </article>`).join("");
+  }
+
+  function renderSkills() {
+    document.querySelector("#skills-grid").innerHTML = data.skills.map((group, index) => `
+      <article class="skill-group ${group.accent}">
+        <div class="skill-group-top"><span>0${index + 1}</span><span class="skill-group-dot"></span></div>
+        <h3>${localized(group.title)}</h3>
+        <ul>${group.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+      </article>`).join("");
+  }
+
+  function renderSetup() {
+    document.querySelector("#setup-grid").innerHTML = data.setup.map((card) => `
+      <article class="setup-card">
+        <div class="setup-card-head"><span class="setup-card-icon">${card.icon}</span><span class="setup-card-index">${tr("referenceLabel")} / ${card.id}</span></div>
+        <h3>${localized(card.title)}</h3><p>${localized(card.summary)}</p>
+        <ul>${card.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+      </article>`).join("");
+  }
+
+  function renderContacts() {
+    document.querySelector("#contact-list").innerHTML = data.contact.map((item) => `
+      <div class="contact-row">
+        <span class="contact-index">${item.index}</span>
+        <span class="contact-type">${localized(item.label)}</span>
+        <a class="contact-value" href="${item.href}" target="${item.key === "email" ? "_self" : "_blank"}" rel="noreferrer">${item.value}</a>
+        <span class="contact-detail">${localized(item.detail)}</span>
+        ${item.key === "email" ? `<button class="copy-button" type="button" data-copy-email aria-label="${data.copyLabel[language]} email">${data.copyLabel[language]}</button>` : `<span class="contact-arrow" aria-hidden="true">↗</span>`}
+      </div>`).join("");
+    document.querySelector("[data-copy-email]").addEventListener("click", copyEmail);
+  }
+
+  function copyEmail(event) {
+    const button = event.currentTarget;
+    const value = "contatoarthuralves@gmail.com";
+    const fallbackCopy = () => {
+      const input = document.createElement("textarea");
+      input.value = value;
+      input.setAttribute("readonly", "");
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.append(input);
+      input.select();
+      document.execCommand("copy");
+      input.remove();
+    };
+    const write = navigator.clipboard?.writeText ? navigator.clipboard.writeText(value).catch(fallbackCopy) : Promise.resolve(fallbackCopy());
+    Promise.resolve(write).then(() => {
+      button.textContent = data.copiedLabel[language];
+      window.setTimeout(() => {
+        if (button.isConnected) button.textContent = data.copyLabel[language];
+      }, 1600);
+    });
+  }
+
+  function updateCopyButton() {
+    const button = document.querySelector("[data-copy-email]");
+    if (button) {
+      button.textContent = data.copyLabel[language];
+      button.setAttribute("aria-label", tr("copyEmailAria"));
+    }
+  }
+
+  function setLanguage(nextLanguage) {
+    language = nextLanguage;
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((node) => {
+      node.textContent = tr(node.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+      node.setAttribute("aria-label", tr(node.dataset.i18nAria));
+    });
+    document.title = tr("docTitle");
+    languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
+    renderProjects();
+    renderTracks();
+    renderSkills();
+    renderSetup();
+    renderContacts();
+    updateCopyButton();
+    try { localStorage.setItem("arthur-portfolio-language", language); } catch (_) {}
+  }
+
+  const layerMap = { projects: projectsLayer, links: routesLayer, contours: map.querySelector(".contour-layer"), graticule: map.querySelector(".graticule-layer") };
+  document.querySelectorAll("[data-layer-toggle]").forEach((input) => {
+    input.addEventListener("change", () => {
+      layerMap[input.dataset.layerToggle].classList.toggle("is-hidden", !input.checked);
+    });
+  });
+
+  const readouts = {
+    lat: document.querySelector("#readout-lat"), lon: document.querySelector("#readout-lon"), elev: document.querySelector("#readout-elev"),
+    near: nearOutput, crosshair: document.querySelector("#cursor-crosshair")
+  };
+  const home = { x: 501, y: 264 };
+  const mapPoint = (event) => {
+    const point = map.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    return point.matrixTransform(map.getScreenCTM().inverse());
+  };
+  const coordinate = (value, positiveHemisphere, negativeHemisphere) => {
+    const absolute = Math.abs(value).toFixed(5);
+    return `${absolute}°${value < 0 ? negativeHemisphere : positiveHemisphere}`;
+  };
+  function updateReadout(event) {
+    const point = mapPoint(event);
+    const normalizedX = (point.x - home.x) / 1000;
+    const normalizedY = (point.y - home.y) / 520;
+    const latitude = -3.7319 + normalizedY * 0.005;
+    const longitude = -38.5267 + normalizedX * 0.01;
+    const elevation = Math.round(16 + Math.sin(point.x / 80) * 7 + Math.cos(point.y / 57) * 5 + Math.abs(normalizedY) * 32);
+    let closest = { name: "home", distance: Math.hypot(point.x - home.x, point.y - home.y) };
+    data.projects.forEach((project) => {
+      const distance = Math.hypot(point.x - project.x, point.y - project.y);
+      if (distance < closest.distance) closest = { name: project.name, distance };
+    });
+    readouts.lat.textContent = coordinate(latitude, "N", "S");
+    readouts.lon.textContent = coordinate(longitude, "E", "W");
+    readouts.elev.textContent = `${elevation} m`;
+    readouts.near.textContent = closest.name === "home" ? tr("mapHome") : closest.name;
+    readouts.crosshair.setAttribute("transform", `translate(${point.x} ${point.y})`);
+    readouts.crosshair.classList.add("is-active");
+  }
+  function resetReadout() {
+    readouts.lat.textContent = "3.73190°S";
+    readouts.lon.textContent = "38.52670°W";
+    readouts.elev.textContent = "16 m";
+    readouts.near.textContent = tr("mapHome");
+    readouts.crosshair.classList.remove("is-active");
+  }
+  mapFrame.addEventListener("pointermove", updateReadout);
+  mapFrame.addEventListener("pointerleave", resetReadout);
+
+  languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+  document.querySelector("#year").textContent = String(new Date().getFullYear());
+  renderMapPins();
+  setLanguage(language);
+})();
