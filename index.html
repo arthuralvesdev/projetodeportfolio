@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#090d12">
-    <meta name="description" content="Arthur Alves — .NET backend developer and quality-minded software engineer in Ceará, Brazil.">
-    <title>Arthur Alves — Engineering field notes</title>
+    <meta name="theme-color" content="#0a0c10">
+    <meta name="description" content="Arthur Alves — .NET backend developer, software quality engineer, and Linux homelab enthusiast.">
+    <title>Arthur Alves — Build. Test. Improve.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="js/data.js" defer></script>
     <script src="js/app.js" defer></script>
@@ -16,148 +16,117 @@
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Arthur Alves, home" data-i18n-aria="brandAria">
-        <span class="brand-mark">AA</span>
-        <span class="brand-label"><strong>ARTHUR ALVES</strong><small data-i18n="headerKicker">FIELD NOTES / 01</small></span>
-      </a>
-      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
-        <a href="#projects"><span>01</span><span data-i18n="navProjects">Projects</span></a>
-        <a href="#experience"><span>02</span><span data-i18n="navExperience">Experience</span></a>
-        <a href="#setup"><span>03</span><span data-i18n="navSetup">Setup</span></a>
-        <a href="#contact"><span>04</span><span data-i18n="navContact">Contact</span></a>
-      </nav>
-      <div class="header-tools">
-        <span class="availability"><i></i><span data-i18n="openToWork">OPEN TO GOOD WORK</span></span>
-        <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="languageAria">
-          <button type="button" data-language="en" aria-pressed="true">EN</button>
-          <span>/</span>
-          <button type="button" data-language="pt" aria-pressed="false">PT</button>
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Arthur Alves, home" data-i18n-aria="brandAria">
+          <span class="brand-mark" aria-hidden="true">AA<span></span></span>
+          <span class="brand-label"><strong>ARTHUR ALVES</strong><small data-i18n="brandRole">BACKEND · QUALITY · SYSTEMS</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
+          <a href="#projects" data-i18n="navProjects">Projects</a>
+          <a href="#experience" data-i18n="navExperience">Experience &amp; skills</a>
+          <a href="#setup" data-i18n="navSetup">Stack &amp; setup</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <span class="availability"><i aria-hidden="true"></i><span data-i18n="openToWork">OPEN TO GOOD WORK</span></span>
+          <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="languageAria">
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" data-language="pt" aria-pressed="false">PT-BR</button>
+          </div>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <section class="hero page-shell" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-rule"></span><span data-i18n="heroEyebrow">SOFTWARE ENGINEER / CEARÁ, BR</span></p>
-          <h1 id="hero-title"><span data-i18n="heroTitleA">Build with</span><br><em data-i18n="heroTitleB">intent.</em></h1>
-          <p class="hero-lede" data-i18n="heroLede">I build dependable backend systems and bring a quality engineer’s eye to every edge case.</p>
-          <div class="hero-meta">
-            <span class="coordinate-chip"><b>03°43′55″S</b><i></i><b>038°31′36″W</b></span>
-            <a class="text-link" href="#projects"><span data-i18n="exploreWork">Explore selected work</span><span aria-hidden="true">↘</span></a>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span><span data-i18n="heroEyebrow">SOFTWARE ENGINEER / CEARÁ, BRAZIL</span></p>
+          <h1 id="hero-title"><span data-i18n="heroLineOne">Build it to</span> <em data-i18n="heroWork">work.</em><br><span data-i18n="heroLineTwo">Test it to</span> <em class="violet-text" data-i18n="heroBreak">break.</em><br><span data-i18n="heroLineThree">Improve it to last.</span></h1>
+          <p class="hero-lede" data-i18n="heroLede">I build dependable .NET backends, look for the edge cases that shake them, and keep learning from the systems around them.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects"><span data-i18n="exploreWork">Explore selected work</span><span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="#contact"><span data-i18n="sayHello">Start a conversation</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-signals" aria-label="Engineering focus">
+            <span><i class="signal-violet"></i><b>.NET</b><small data-i18n="signalBackend">BACKEND</small></span>
+            <span><i class="signal-emerald"></i><b>QA</b><small data-i18n="signalQuality">QUALITY</small></span>
+            <span><i class="signal-amber"></i><b>Linux</b><small data-i18n="signalSystems">HOMELAB</small></span>
           </div>
         </div>
-        <div class="hero-aside">
-          <div class="aside-index"><span data-i18n="fieldLabel">FIELD / 001</span><span>2026</span></div>
-          <p data-i18n="heroAside">A practical map of the systems I build, the tools I trust, and the way I approach engineering.</p>
-          <div class="aside-coord"><span data-i18n="locationLabel">CURRENT POSITION</span><strong data-i18n="locationValue">Ceará, Brasil</strong></div>
-        </div>
+
+        <section class="telemetry-card" aria-labelledby="telemetry-title">
+          <div class="telemetry-topline">
+            <div class="telemetry-heading"><span class="panel-glyph" aria-hidden="true">⌘</span><div><p class="mono-label" data-i18n="telemetryEyebrow">SYSTEMS / TELEMETRY</p><h2 id="telemetry-title" data-i18n="telemetryTitle">A healthy delivery loop</h2></div></div>
+            <span class="live-chip"><i aria-hidden="true"></i><span data-i18n="simulated">SIMULATED</span></span>
+          </div>
+          <p class="telemetry-intro" data-i18n="telemetryIntro">One system, four ways to make it more dependable. Select a stage to inspect the principle behind it.</p>
+          <div class="pipeline-layout">
+            <div class="pipeline-stages" role="group" aria-label="Pipeline stages" data-i18n-aria="pipelineAria" id="pipeline-stages"></div>
+            <div class="stage-inspector" aria-live="polite" aria-atomic="true">
+              <div class="inspector-meta"><span class="mono-label" id="stage-kicker">01 / API</span><span class="stage-status"><i aria-hidden="true"></i><span data-i18n="stageReady">READY</span></span></div>
+              <h3 id="stage-title">API / .NET</h3>
+              <p id="stage-principle"></p>
+              <div class="telemetry-metrics">
+                <div><span class="mono-label" data-i18n="latencyLabel">LATENCY · MODEL</span><strong id="stage-latency">42<span>ms</span></strong><div class="metric-track"><i id="latency-bar"></i></div></div>
+                <div><span class="mono-label" data-i18n="passRateLabel">PASS RATE · MODEL</span><strong id="stage-pass">99.8<span>%</span></strong><div class="metric-track metric-green"><i id="pass-bar"></i></div></div>
+              </div>
+              <div class="stress-check">
+                <div><span class="stress-icon" aria-hidden="true">⌁</span><p><strong data-i18n="stressTitle">Edge-case stress check</strong><small id="stress-result" data-i18n="stressPrompt">Probe the current stage with a deliberately awkward input.</small></p></div>
+                <button type="button" id="stress-button"><span data-i18n="runCheck">Run check</span><span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="telemetry-footer"><span><i></i><span data-i18n="telemetryFootnote">Illustrative telemetry, not production monitoring</span></span><span class="telemetry-code">AA / SYS-04</span></div>
+        </section>
       </section>
 
-      <section class="map-section wrap" aria-label="Interactive project map">
-        <div class="map-topline"><div><span class="map-tag">FIG. 01</span><span data-i18n="mapCaption">PROJECT TERRAIN / CEARÁ, BRASIL</span></div><span class="map-live"><i></i><span data-i18n="mapLive">LIVE SURVEY</span></span></div>
-        <div class="map-frame" id="map-frame" aria-label="Interactive project map" data-i18n-aria="mapAria">
-          <svg id="terrain-map" viewBox="0 0 1000 520" role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid slice">
-            <title id="map-title" data-i18n="mapTitle">Topographic map of Arthur Alves’ engineering portfolio</title>
-            <desc id="map-desc" data-i18n="mapDescription">An interactive contour map with markers for the home location and selected projects.</desc>
-            <defs>
-              <pattern id="map-grain" width="130" height="130" patternUnits="userSpaceOnUse"><circle cx="7" cy="11" r=".6" fill="#d5d6c8" opacity=".32"/><circle cx="72" cy="84" r=".5" fill="#d5d6c8" opacity=".23"/><circle cx="113" cy="38" r=".45" fill="#d5d6c8" opacity=".25"/></pattern>
-              <filter id="pin-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <rect width="1000" height="520" fill="#0b1218"/>
-            <rect class="map-grain" width="1000" height="520" fill="url(#map-grain)"/>
-            <g class="map-layer graticule-layer" data-map-layer="graticule" aria-hidden="true">
-              <path d="M0 74H1000M0 164H1000M0 254H1000M0 344H1000M0 434H1000M100 0V520M220 0V520M340 0V520M460 0V520M580 0V520M700 0V520M820 0V520M940 0V520"/>
-              <path class="major-grid" d="M0 254H1000M460 0V520"/>
-            </g>
-            <g class="map-layer contour-layer" data-map-layer="contours" aria-hidden="true">
-              <path d="M-75 56C23 4 133 19 210 74c77 55 93 115 170 135 73 19 135-35 207-21 94 19 127 101 203 105 75 4 122-69 216-31"/>
-              <path d="M-66 74C27 23 127 40 198 87c73 48 91 107 171 127 75 19 133-31 206-16 91 18 124 94 202 100 74 6 125-60 216-27"/>
-              <path d="M-48 96C37 52 122 63 188 103c70 43 91 97 170 117 74 19 131-28 201-11 88 20 120 87 199 94 77 7 125-55 211-22"/>
-              <path d="M-32 117C47 78 119 84 178 119c67 40 88 87 166 108 73 20 127-22 197-5 84 21 118 79 195 86 75 8 127-47 207-18"/>
-              <path d="M-13 138C58 104 118 104 169 136c63 39 84 78 160 100 71 20 124-18 191-1 80 20 113 72 188 80 73 8 128-43 199-14"/>
-              <path d="M9 158C68 132 116 126 161 153c59 36 80 70 153 92 68 21 118-14 183 3 76 20 107 66 179 74 69 8 128-34 190-8"/>
-              <path d="M31 179C79 158 115 146 153 169c55 34 75 62 145 84 65 21 113-10 174 8 72 21 101 61 170 69 66 8 127-31 182-4"/>
-              <path d="M54 198C88 184 113 167 145 185c50 29 69 53 135 76 61 21 106-5 164 12 67 20 96 55 160 63 62 8 125-27 171-1"/>
-              <path d="M77 216C100 208 113 188 137 202c45 26 64 46 127 68 57 21 99-1 153 17 61 20 89 49 149 57 57 8 119-20 160 2"/>
-              <path d="M99 234c13-2 17-21 32-12 40 23 58 40 118 61 53 19 91 4 141 21 55 19 82 43 136 51 53 8 113-14 150 6"/>
-              <path d="M149 27c27 49 21 85 61 107 42 23 75 4 96 31 20 27-7 58 23 76 32 20 65-16 100 5 34 21 28 66 67 82 41 16 82-16 112 9 33 27 17 76 57 99 39 23 79-8 110 19 18 16 20 42 29 65"/>
-              <path d="M172 3c28 52 23 88 62 109 39 22 71 3 92 30 20 26-6 55 23 72 30 19 62-16 96 5 32 20 27 62 64 77 39 16 79-15 108 9 31 26 16 72 54 94 37 22 75-7 105 19 17 14 20 38 29 57"/>
-              <path d="M197-20c29 54 24 91 63 113 37 20 68 2 87 28 20 25-5 52 23 69 29 18 59-16 91 4 31 20 26 59 61 73 37 16 74-14 102 9 30 24 16 68 51 89 36 21 72-7 100 18 17 15 20 35 28 53"/>
-              <path d="M220-43c29 56 25 94 63 115 36 21 64 3 83 28 19 24-5 49 22 66 27 17 56-16 87 4 29 18 25 55 58 69 35 15 71-14 97 8 29 24 15 64 49 84 33 21 68-7 96 17 16 13 20 33 27 49"/>
-              <path d="M557-31c-29 51-13 89 20 108 32 19 71 6 86 34 16 29-17 54 5 77 25 25 66 1 90 28 23 27 5 61 32 83 31 25 74 7 90 37 18 34-14 61 4 90 17 27 50 29 76 48"/>
-              <path d="M581-8c-27 48-12 83 18 101 31 19 67 7 81 33 15 27-15 50 5 72 23 23 61 2 83 27 22 25 5 56 30 77 28 23 68 7 83 34 17 31-13 57 3 83 16 25 47 27 71 44"/>
-              <path d="M608 15c-24 43-10 77 17 93 28 17 61 6 74 30 13 25-14 46 4 66 21 21 56 2 76 25 20 23 5 51 28 70 26 21 62 7 76 31 15 29-12 52 3 76 14 23 43 24 64 41"/>
-              <path d="M635 39c-22 39-9 70 15 84 25 15 55 6 66 28 12 22-12 41 4 59 19 19 51 3 68 23 18 20 5 46 25 62 23 19 56 7 68 29 14 25-11 47 2 68 13 20 38 22 58 37"/>
-              <path d="M663 61c-20 35-8 63 14 76 22 13 48 6 58 25 10 20-11 36 4 52 17 17 44 3 60 21 16 18 4 40 22 55 20 17 49 7 60 26 12 23-9 41 2 60 12 18 34 20 51 33"/>
-              <path d="M703 93c-18 30-7 54 12 65 19 12 41 5 50 22 9 17-9 31 3 45 15 14 38 3 52 18 13 15 4 35 19 48 18 15 42 6 52 23 10 19-8 35 2 51 10 16 29 17 44 29"/>
-              <path d="M-35 362c86-57 160-42 218-2s71 70 131 81c64 12 107-36 175-22 76 15 105 78 169 82 70 4 106-50 171-37 50 10 72 47 122 66"/>
-              <path d="M-29 385c79-51 148-38 203 0 57 39 72 64 130 74 61 11 104-34 168-21 71 14 101 71 161 76 66 5 103-46 164-34 46 9 68 42 116 61"/>
-              <path d="M-20 408c72-47 136-33 187 2 54 37 70 58 125 68 58 11 99-31 160-19 66 13 96 65 153 69 62 5 98-41 155-30 43 8 64 38 109 56"/>
-              <path d="M-11 432c64-42 124-30 172 3 50 34 67 53 119 63 54 10 94-29 151-18 61 12 91 58 144 62 58 4 94-37 147-27 40 7 60 34 102 51"/>
-              <path d="M0 455c57-37 111-27 156 3 46 31 63 47 111 57 51 10 88-26 142-16 57 10 85 51 135 55 54 4 89-33 138-24 37 7 56 31 95 46"/>
-              <path d="M21 481c48-31 94-22 133 4 40 27 57 41 100 50 45 9 79-23 127-14 50 9 76 44 121 48 49 4 80-29 124-21 34 6 51 27 86 41"/>
-              <path d="M295 340c24-31 52-43 81-35 28 8 39 30 67 26 31-4 40-36 72-32 31 4 39 39 71 39 27 0 43-25 68-16 25 9 26 37 53 40 22 2 39-14 60-7"/>
-              <path d="M316 349c20-25 44-35 68-28 25 7 36 26 60 23 27-4 36-31 64-27 27 4 35 34 63 34 23 0 38-22 59-14 22 8 24 32 47 35 19 2 34-12 52-6"/>
-              <path d="M337 358c17-20 36-28 56-22 21 6 30 22 51 20 23-3 31-26 55-22 23 3 30 29 54 28 20 0 32-18 50-12 19 6 21 28 41 30 16 1 29-10 44-5"/>
-              <path d="M358 367c12-14 29-21 44-16 17 5 24 18 41 16 19-2 25-21 45-18 18 3 23 24 43 23 16 0 26-14 41-9 16 5 17 22 34 24 13 1 23-8 35-4"/>
-            </g>
-            <g class="map-layer route-layer" data-map-layer="links" aria-hidden="true"></g>
-            <g class="map-layer projects-layer" data-map-layer="projects" aria-hidden="true"></g>
-            <g class="map-layer home-layer" aria-hidden="true">
-              <circle class="home-ring" cx="501" cy="264" r="25"/>
-              <circle class="home-ring home-ring-delay" cx="501" cy="264" r="25"/>
-              <circle class="home-core" cx="501" cy="264" r="5"/>
-              <text class="map-label home-label" x="501" y="306" text-anchor="middle" data-i18n="mapHomeLabel">HOME / CEARÁ</text>
-            </g>
-            <g class="cursor-crosshair" id="cursor-crosshair" aria-hidden="true"><path d="M0-10V10M-10 0H10"/><circle r="3"/></g>
-            <text class="map-coordinate" x="30" y="35">03°43′55″S / 038°31′36″W</text>
-            <text class="map-coordinate map-coordinate-right" x="970" y="35" text-anchor="end">N  ↑</text>
-          </svg>
-          <div class="map-control-panel">
-            <span class="panel-title" data-i18n="mapLayers">MAP LAYERS</span>
-            <label><input type="checkbox" data-layer-toggle="projects" checked><span class="toggle-box"></span><span data-i18n="layerProjects">Projects</span></label>
-            <label><input type="checkbox" data-layer-toggle="links" checked><span class="toggle-box"></span><span data-i18n="layerLinks">Links</span></label>
-            <label><input type="checkbox" data-layer-toggle="contours" checked><span class="toggle-box"></span><span data-i18n="layerContours">Contours</span></label>
-            <label><input type="checkbox" data-layer-toggle="graticule" checked><span class="toggle-box"></span><span data-i18n="layerGraticule">Graticule</span></label>
-          </div>
-          <div class="map-legend"><span class="legend-home"></span><span data-i18n="legendHome">HOME</span><span class="legend-project"></span><span data-i18n="legendProject">PROJECT</span></div>
-          <div class="scale"><span>0</span><i></i><span>1</span><i></i><span>2 km</span></div>
-          <div class="map-readout" aria-live="polite">
-            <div><span data-i18n="readoutLat">LAT</span><strong id="readout-lat">3.73190°S</strong></div>
-            <div><span data-i18n="readoutLon">LON</span><strong id="readout-lon">38.52670°W</strong></div>
-            <div><span data-i18n="readoutElev">ELEV</span><strong id="readout-elev">16 m</strong></div>
-            <div><span data-i18n="readoutNear">NEAR</span><strong id="readout-near">home</strong></div>
-          </div>
-          <div class="map-hover-note" data-i18n="mapHover">MOVE YOUR CURSOR ACROSS THE SURVEY</div>
+      <section class="content-section page-shell" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div class="section-index"><span class="index-dot violet-dot"></span><span data-i18n="projectsOverline">SELECTED WORK / PUBLIC REPOSITORIES</span></div>
+          <div class="section-heading-main"><h2 id="projects-title" data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsIntro">Personal tools built around useful problems, reliable workflows, and a bit of curiosity.</p></div>
+          <a class="all-projects-link" href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="allRepos">All repositories</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="project-filters" aria-label="Project filters">
+          <div class="filter-row"><span class="filter-label" data-i18n="filterArea">AREA</span><div class="filter-pills" id="category-filters" role="group" aria-label="Filter projects by area" data-i18n-aria="filterAreaAria"></div></div>
+          <div class="filter-row"><span class="filter-label" data-i18n="filterStack">STACK</span><div class="filter-pills" id="language-filters" role="group" aria-label="Filter projects by language" data-i18n-aria="filterStackAria"></div></div>
+          <div class="filter-summary" id="project-count" aria-live="polite">8 / 8 projects shown</div>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+        <p class="filter-empty" id="filter-empty" hidden data-i18n="filterEmpty">No projects match both filters.</p>
+      </section>
+
+      <section class="content-section page-shell" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <div class="section-index"><span class="index-dot emerald-dot"></span><span data-i18n="experienceOverline">HOW I WORK / TWO CAREER TRACKS</span></div>
+          <div class="section-heading-main"><h2 id="experience-title" data-i18n="experienceTitle">Experience &amp; skills</h2><p data-i18n="experienceIntro">Backend development and software quality reinforce each other in the way I approach a system.</p></div>
+        </div>
+        <div class="experience-layout">
+          <div class="career-column"><div class="subsection-heading"><h3 data-i18n="careerTracks">Engineering focus</h3><span class="mono-label" data-i18n="careerTracksNote">CAREER TRACKS</span></div><div class="track-list" id="track-list"></div><p class="experience-note"><span aria-hidden="true">↳</span><span data-i18n="experienceNote">Career tracks describe my focus. I’ll add company and role details here as they’re ready.</span></p></div>
+          <div class="capability-column"><div class="subsection-heading"><h3 data-i18n="capabilityMatrix">Capability matrix</h3><span class="mono-label" data-i18n="skillsIndex">04 DOMAINS</span></div><div class="capability-matrix" id="capability-matrix"></div></div>
         </div>
       </section>
 
-      <section class="layer-section wrap projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading"><div class="section-number orange" data-i18n="layer01">LAYER 01</div><div class="section-title-block"><div class="section-overline" data-i18n="projectsOverline">SELECTED REPOSITORIES / 07 RECORDS</div><h2 id="projects-title" data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsIntro">Small tools and full systems, built to solve a real problem.</p></div><div class="heading-mark orange-mark">↘</div></div>
-        <div class="table-wrap"><table class="project-table"><thead><tr><th data-i18n="colId">ID</th><th data-i18n="colName">Name</th><th data-i18n="colTech">Primary tech</th><th data-i18n="colDescription">Description</th><th><span class="sr-only" data-i18n="colLink">Link</span>↗</th></tr></thead><tbody id="project-rows"></tbody></table></div>
-        <div class="section-footnote"><span><i class="footnote-dot"></i><span data-i18n="projectsNote">PROJECT MARKERS ARE LINKED TO REPOSITORIES</span></span><a href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="allRepos">View all repositories</span><span>↗</span></a></div>
-      </section>
-
-      <section class="layer-section wrap experience-section" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading"><div class="section-number green" data-i18n="layer02">LAYER 02</div><div class="section-title-block"><div class="section-overline" data-i18n="experienceOverline">ENGINEERING PRACTICE / TWO TRACKS</div><h2 id="experience-title" data-i18n="experienceTitle">Experience &amp; skills</h2><p data-i18n="experienceIntro">A backend engineering focus, strengthened by a quality-first foundation.</p></div><div class="heading-mark green-mark">⌁</div></div>
-        <div class="track-grid" id="track-grid"></div>
-        <div class="skills-header"><span class="mono-label" data-i18n="skillsMatrix">SKILLS MATRIX</span><span class="thin-rule"></span><span class="mono-label muted" data-i18n="skillsIndex">INDEX / 04 GROUPS</span></div>
-        <div class="skills-grid" id="skills-grid"></div>
-        <p class="experience-note" data-i18n="experienceNote">Focus areas are listed without employer or date claims. Specific roles can be added when ready.</p>
-      </section>
-
-      <section class="layer-section wrap setup-section" id="setup" aria-labelledby="setup-title">
-        <div class="section-heading"><div class="section-number blue" data-i18n="layer03">LAYER 03</div><div class="section-title-block"><div class="section-overline" data-i18n="setupOverline">TOOLS &amp; OPERATING ENVIRONMENT</div><h2 id="setup-title" data-i18n="setupTitle">Stack &amp; setup</h2><p data-i18n="setupIntro">A dependable workstation and a lab for learning beyond the application.</p></div><div class="heading-mark blue-mark">⌘</div></div>
-        <div class="philosophy-card"><span class="philosophy-index" data-i18n="principleLabel">PRINCIPLE / 01</span><blockquote data-i18n="philosophy">Build it to work. Test it to break. Improve it to last.</blockquote><span class="philosophy-caption" data-i18n="philosophyCaption">QUALITY IS A DESIGN INPUT, NOT A FINAL CHECKBOX.</span><span class="philosophy-symbol" aria-hidden="true">◎</span></div>
+      <section class="content-section page-shell" id="setup" aria-labelledby="setup-title">
+        <div class="section-heading">
+          <div class="section-index"><span class="index-dot amber-dot"></span><span data-i18n="setupOverline">TOOLS / WORKSTATION / HOMELAB</span></div>
+          <div class="section-heading-main"><h2 id="setup-title" data-i18n="setupTitle">Stack &amp; setup</h2><p data-i18n="setupIntro">A tactile workspace for shipping software, automating the repeatable parts, and learning what runs underneath.</p></div>
+        </div>
+        <div class="principle-panel"><div class="principle-mark" aria-hidden="true">AA<span>///</span></div><div><span class="mono-label" data-i18n="principleLabel">WORKING PRINCIPLE</span><blockquote data-i18n="philosophy">Build it to work. Test it to break. Improve it to last.</blockquote></div><span class="principle-index" aria-hidden="true">01</span></div>
         <div class="setup-grid" id="setup-grid"></div>
       </section>
 
-      <section class="layer-section wrap contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="section-heading"><div class="section-number violet" data-i18n="layer04">LAYER 04</div><div class="section-title-block"><div class="section-overline" data-i18n="contactOverline">OPEN CHANNELS / CEARÁ, BRASIL</div><h2 id="contact-title" data-i18n="contactTitle">Contact</h2><p data-i18n="contactIntro">For thoughtful conversations about backend, testing, or systems.</p></div><div class="heading-mark violet-mark">↗</div></div>
-        <div class="contact-list" id="contact-list"></div>
+      <section class="contact-section page-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-intro"><div class="section-index"><span class="index-dot violet-dot"></span><span data-i18n="contactOverline">OPEN CHANNELS / CEARÁ, BRAZIL</span></div><h2 id="contact-title" data-i18n="contactTitle">Let’s build something dependable.</h2><p data-i18n="contactIntro">Have a backend problem, a testing question, or a system that needs a closer look? I’m listening.</p></div>
+        <div class="contact-grid" id="contact-grid"></div>
       </section>
     </main>
-    <footer class="site-footer wrap"><a class="footer-brand" href="#top"><span>AA</span><strong>ARTHUR ALVES</strong></a><p data-i18n="footerLine">BUILT WITH CURIOSITY / TESTED WITH INTENT</p><a class="back-top" href="#top"><span data-i18n="backTop">BACK TO TOP</span><span>↑</span></a><div class="footer-bottom"><span>© <span id="year">2026</span> ARTHUR ALVES</span><span data-i18n="footerLocation">CEARÁ, BRASIL · 03.7319°S 38.5267°W</span><span data-i18n="footerEdition">FIELD NOTES / EDITION 01</span></div></footer>
+
+    <footer class="site-footer page-shell">
+      <a class="footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">AA<span></span></span><strong>ARTHUR ALVES</strong></a>
+      <p data-i18n="footerLine">BUILT WITH CURIOSITY · TESTED WITH INTENT</p>
+      <a class="back-top" href="#top"><span data-i18n="backTop">BACK TO TOP</span><span aria-hidden="true">↑</span></a>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> ARTHUR ALVES</span><span data-i18n="footerLocation">CEARÁ, BRAZIL</span><span data-i18n="footerEdition">INDEPENDENT PORTFOLIO / 01</span></div>
+    </footer>
   </body>
 </html>
