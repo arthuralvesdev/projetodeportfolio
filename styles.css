@@ -150,6 +150,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #c1a8ff; outline-offs
 .filter-row { display: flex; align-items: center; gap: 13px; }
 .filter-label { width: 39px; flex: 0 0 auto; color: #6e7786; font: 500 8px/1 var(--mono); letter-spacing: .05em; }
 .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-summary { margin-top: 1px; padding-top: 8px; border-top: 1px solid #1b2029; color: #a1aab8; font: 500 8px/1.4 var(--mono); text-align: right; }
+.filter-summary::before { display: inline-block; width: 5px; height: 5px; margin: 0 7px 1px 0; border-radius: 50%; background: var(--emerald); content: ""; }
 .filter-pill { min-height: 27px; padding: 4px 10px; border: 1px solid #272e39; border-radius: 3px; color: #9099a7; background: #12161d; cursor: pointer; font-size: 9px; font-weight: 600; transition: border-color .16s ease, color .16s ease, background .16s ease; }
 .filter-pill:hover { border-color: #555e6d; color: white; }
 .filter-pill[aria-pressed="true"] { border-color: #6a50ad; color: #e5d9ff; background: rgba(108, 77, 176, .2); }
@@ -310,6 +312,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #c1a8ff; outline-offs
   .all-projects-link { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
   .project-filters { gap: 10px; padding: 10px; margin-bottom: 13px; }
   .filter-row { align-items: flex-start; gap: 7px; }
+  .filter-summary { text-align: left; }
   .filter-label { width: 34px; padding-top: 8px; font-size: 7px; }
   .filter-pills { gap: 5px; }
   .filter-pill { min-height: 26px; padding-inline: 8px; font-size: 8px; }

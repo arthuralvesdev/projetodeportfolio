@@ -23,7 +23,7 @@ Create a Cloudflare Pages project connected to this repository, set the producti
 ## Editing content
 
 - Update bilingual copy, public project records, career tracks, skills, setup cards, and contact endpoints in [`js/data.js`](js/data.js).
-- Project area and language filters are generated from the project records in that file.
+- Project area and language filters, plus the visible result count, are generated from the project records in that file.
 - `experience.roles` is intentionally empty until Arthur adds specific company and date details.
 - Keep asset references relative so deployments under `/projetodeportfolio/` continue to work.
 

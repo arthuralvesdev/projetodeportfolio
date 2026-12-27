@@ -60,6 +60,9 @@
     );
     projectGrid.replaceChildren();
     emptyMessage.hidden = filtered.length > 0;
+    document.querySelector("#project-count").textContent = tr("projectsShown")
+      .replace("{shown}", String(filtered.length))
+      .replace("{total}", String(data.projects.length));
 
     filtered.forEach((project) => {
       const card = document.createElement("article");
