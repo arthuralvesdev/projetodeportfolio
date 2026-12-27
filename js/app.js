@@ -1,142 +1,305 @@
 (() => {
   const data = window.PORTFOLIO_DATA;
-  const languages = data.translations;
+  const translations = data.translations;
   const languageButtons = [...document.querySelectorAll("[data-language]")];
-  const tableBody = document.querySelector("#project-rows");
-  const map = document.querySelector("#terrain-map");
-  const mapFrame = document.querySelector("#map-frame");
-  const routesLayer = map.querySelector("[data-map-layer='links']");
-  const projectsLayer = map.querySelector("[data-map-layer='projects']");
-  const nearOutput = document.querySelector("#readout-near");
+  const categoryHost = document.querySelector("#category-filters");
+  const languageHost = document.querySelector("#language-filters");
+  const projectGrid = document.querySelector("#project-grid");
+  const emptyMessage = document.querySelector("#filter-empty");
+  const stageHost = document.querySelector("#pipeline-stages");
+  const stressButton = document.querySelector("#stress-button");
   let language = "en";
+  let categoryFilter = "all";
+  let stackFilter = "all";
+  let activeStage = data.telemetry[0].key;
+  let stressTimer;
 
   try {
     const saved = localStorage.getItem("arthur-portfolio-language");
     if (saved === "en" || saved === "pt") language = saved;
   } catch (_) {
-    // Language still works in private browsing modes that block storage.
+    // The page remains bilingual when storage is unavailable.
   }
 
-  const tr = (key) => languages[language][key] || key;
-  const localized = (value) => typeof value === "string" ? value : value[language];
+  const tr = (key) => translations[language][key] || key;
+  const localize = (value) => typeof value === "string" ? value : value[language];
+  const categoryLabel = (key) => tr(`category${key[0].toUpperCase()}${key.slice(1)}`);
 
-  function renderProjects() {
-    tableBody.innerHTML = data.projects.map((project) => `
-      <tr data-project-row="${project.id}">
-        <td data-label="${tr("colId")}" class="project-id">${project.id}</td>
-        <td data-label="${tr("colName")}"><a class="project-name" href="${project.url}" target="_blank" rel="noreferrer">${project.name}<span aria-hidden="true">↗</span></a></td>
-        <td data-label="${tr("colTech")}"><span class="tech-label">${project.tech}</span></td>
-        <td data-label="${tr("colDescription")}" class="project-description">${localized(project.description)}</td>
-        <td data-label="${tr("colLink")}"><a class="row-link" href="${project.url}" target="_blank" rel="noreferrer" aria-label="${tr("openProject")}: ${project.name}">↗</a></td>
-      </tr>`).join("");
-  }
-
-  function renderMapPins() {
-    routesLayer.replaceChildren();
-    projectsLayer.replaceChildren();
-    data.projects.forEach((project) => {
-      const route = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      route.setAttribute("d", `M501 264 Q ${(501 + project.x) / 2 + 20} ${(264 + project.y) / 2 - 24} ${project.x} ${project.y}`);
-      route.setAttribute("class", "map-route");
-      routesLayer.append(route);
-
-      const pin = document.createElementNS("http://www.w3.org/2000/svg", "a");
-      pin.setAttribute("href", project.url);
-      pin.setAttribute("target", "_blank");
-      pin.setAttribute("rel", "noreferrer");
-      pin.setAttribute("class", "map-pin");
-      pin.setAttribute("data-project-id", project.id);
-      pin.setAttribute("aria-label", `${project.id}: ${project.name}`);
-      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-      title.textContent = `${project.id} / ${project.name}`;
-      const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      halo.setAttribute("cx", project.x);
-      halo.setAttribute("cy", project.y);
-      halo.setAttribute("r", "11");
-      halo.setAttribute("class", "pin-halo");
-      const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      dot.setAttribute("cx", project.x);
-      dot.setAttribute("cy", project.y);
-      dot.setAttribute("r", "3.4");
-      dot.setAttribute("class", "pin-dot");
-      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      label.setAttribute("x", project.x + 14);
-      label.setAttribute("y", project.y + 3);
-      label.setAttribute("class", "map-label project-label");
-      label.textContent = project.id;
-      pin.append(title, halo, dot, label);
-      projectsLayer.append(pin);
+  function renderFilterButtons(host, values, active, onSelect, labelFor) {
+    host.replaceChildren();
+    values.forEach((value) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter-pill";
+      button.textContent = labelFor(value);
+      button.setAttribute("aria-pressed", String(value === active));
+      button.addEventListener("click", () => onSelect(value));
+      host.append(button);
     });
   }
 
-  function renderTracks() {
-    document.querySelector("#track-grid").innerHTML = data.tracks.map((track) => `
-      <article class="track-card ${track.accent}">
-        <div class="track-card-top"><span>${track.number} / ${tr(track.key === "backend" ? "trackBackendLabel" : "trackQualityLabel")}</span><span class="track-dot"></span></div>
-        <h3>${localized(track.title)}</h3><p>${localized(track.body)}</p>
-        <div class="track-tags">${track.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
-      </article>`).join("");
+  function renderFilters() {
+    renderFilterButtons(categoryHost, data.projectCategories.map((item) => item.key), categoryFilter, (value) => {
+      categoryFilter = value;
+      renderFilters();
+      renderProjects();
+    }, (key) => localize(data.projectCategories.find((item) => item.key === key).label));
+
+    const stacks = ["all", ...new Set(data.projects.map((project) => project.language))];
+    renderFilterButtons(languageHost, stacks, stackFilter, (value) => {
+      stackFilter = value;
+      renderFilters();
+      renderProjects();
+    }, (key) => key === "all" ? tr("stackAll") : key);
   }
 
-  function renderSkills() {
-    document.querySelector("#skills-grid").innerHTML = data.skills.map((group, index) => `
-      <article class="skill-group ${group.accent}">
-        <div class="skill-group-top"><span>0${index + 1}</span><span class="skill-group-dot"></span></div>
-        <h3>${localized(group.title)}</h3>
-        <ul>${group.items.map((item) => `<li>${item}</li>`).join("")}</ul>
-      </article>`).join("");
+  function renderProjects() {
+    const filtered = data.projects.filter((project) =>
+      (categoryFilter === "all" || project.category === categoryFilter) &&
+      (stackFilter === "all" || project.language === stackFilter)
+    );
+    projectGrid.replaceChildren();
+    emptyMessage.hidden = filtered.length > 0;
+
+    filtered.forEach((project) => {
+      const card = document.createElement("article");
+      card.className = `project-card${project.featured ? " project-featured" : ""} accent-${project.category}`;
+      const top = document.createElement("div");
+      top.className = "project-card-top";
+      const category = document.createElement("span");
+      category.className = "project-category";
+      category.innerHTML = `<i aria-hidden="true"></i>${categoryLabel(project.category)}`;
+      top.append(category);
+      if (project.featured) {
+        const featured = document.createElement("span");
+        featured.className = "featured-label";
+        featured.textContent = tr("featured");
+        top.append(featured);
+      }
+
+      const name = document.createElement("h3");
+      const titleLink = document.createElement("a");
+      titleLink.href = project.url;
+      titleLink.target = "_blank";
+      titleLink.rel = "noopener noreferrer";
+      titleLink.textContent = project.name;
+      titleLink.setAttribute("aria-label", `${tr("openProject")}: ${project.name}`);
+      titleLink.append(Object.assign(document.createElement("span"), { textContent: " ↗", ariaHidden: true }));
+      name.append(titleLink);
+
+      const description = document.createElement("p");
+      description.className = "project-description";
+      description.textContent = localize(project.description);
+
+      const tags = document.createElement("div");
+      tags.className = "project-tags";
+      project.stack.forEach((item) => {
+        const tag = document.createElement("span");
+        tag.textContent = item;
+        tags.append(tag);
+      });
+
+      const footer = document.createElement("div");
+      footer.className = "project-card-footer";
+      const tech = document.createElement("span");
+      tech.textContent = project.tech;
+      const open = document.createElement("a");
+      open.href = project.url;
+      open.target = "_blank";
+      open.rel = "noopener noreferrer";
+      open.className = "project-open";
+      open.setAttribute("aria-label", `${tr("openProject")}: ${project.name}`);
+      open.textContent = "↗";
+      footer.append(tech, open);
+      card.append(top, name, description, tags, footer);
+      projectGrid.append(card);
+    });
+  }
+
+  function renderStages() {
+    stageHost.replaceChildren();
+    data.telemetry.forEach((stage) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `pipeline-stage stage-${stage.color}`;
+      button.dataset.stageKey = stage.key;
+      button.setAttribute("aria-pressed", String(stage.key === activeStage));
+      button.innerHTML = `<span class="stage-number">${stage.symbol}</span><span class="stage-name"><strong>${localize(stage.title)}</strong><small>${stage.short}</small></span><span class="stage-arrow" aria-hidden="true">↗</span>`;
+      button.addEventListener("click", () => setActiveStage(stage.key));
+      stageHost.append(button);
+    });
+  }
+
+  function setActiveStage(key) {
+    if (stressTimer) window.clearTimeout(stressTimer);
+    stressTimer = undefined;
+    stressButton.disabled = false;
+    document.querySelector("#stress-result").textContent = tr("stressPrompt");
+    activeStage = key;
+    const stage = data.telemetry.find((item) => item.key === key);
+    stageHost.querySelectorAll("[data-stage-key]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.stageKey === key));
+    });
+    document.querySelector("#stage-kicker").textContent = `${stage.symbol} / ${stage.short}`;
+    document.querySelector("#stage-title").textContent = localize(stage.title);
+    document.querySelector("#stage-principle").textContent = localize(stage.principle);
+    document.querySelector("#stage-latency").innerHTML = `${stage.latency}<span>ms</span>`;
+    document.querySelector("#stage-pass").innerHTML = `${stage.pass.toFixed(1)}<span>%</span>`;
+    document.querySelector("#latency-bar").style.width = `${Math.min(stage.latency / 1.5, 100)}%`;
+    document.querySelector("#pass-bar").style.width = `${stage.pass}%`;
+  }
+
+  function runStressCheck() {
+    const stage = data.telemetry.find((item) => item.key === activeStage);
+    stressButton.disabled = true;
+    document.querySelector("#stress-result").textContent = tr("stressRunning");
+    stressTimer = window.setTimeout(() => {
+      document.querySelector("#stress-result").textContent = tr("stressDone").replace("{result}", localize(stage.check));
+      stressButton.disabled = false;
+      stressTimer = undefined;
+    }, 780);
+  }
+
+  function renderTracks() {
+    const host = document.querySelector("#track-list");
+    host.replaceChildren();
+    data.experience.tracks.forEach((track) => {
+      const article = document.createElement("article");
+      article.className = `track-card accent-${track.accent}`;
+      const label = document.createElement("span");
+      label.className = "mono-label track-label";
+      label.textContent = localize(track.label);
+      const heading = document.createElement("h4");
+      heading.textContent = localize(track.title);
+      const body = document.createElement("p");
+      body.textContent = localize(track.body);
+      const tags = document.createElement("div");
+      tags.className = "track-tags";
+      track.tags.forEach((tag) => {
+        const item = document.createElement("span");
+        item.textContent = tag;
+        tags.append(item);
+      });
+      article.append(label, heading, body, tags);
+      host.append(article);
+    });
+  }
+
+  function renderCapabilities() {
+    const host = document.querySelector("#capability-matrix");
+    host.replaceChildren();
+    data.capabilities.forEach((group, index) => {
+      const section = document.createElement("section");
+      section.className = `capability-group accent-${group.accent}`;
+      const heading = document.createElement("h4");
+      const number = document.createElement("span");
+      number.className = "capability-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+      const title = document.createElement("span");
+      title.textContent = localize(group.title);
+      heading.append(number, title);
+      const list = document.createElement("ul");
+      group.items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.append(li);
+      });
+      section.append(heading, list);
+      host.append(section);
+    });
   }
 
   function renderSetup() {
-    document.querySelector("#setup-grid").innerHTML = data.setup.map((card) => `
-      <article class="setup-card">
-        <div class="setup-card-head"><span class="setup-card-icon">${card.icon}</span><span class="setup-card-index">${tr("referenceLabel")} / ${card.id}</span></div>
-        <h3>${localized(card.title)}</h3><p>${localized(card.summary)}</p>
-        <ul>${card.items.map((item) => `<li>${item}</li>`).join("")}</ul>
-      </article>`).join("");
-  }
-
-  function renderContacts() {
-    document.querySelector("#contact-list").innerHTML = data.contact.map((item) => `
-      <div class="contact-row">
-        <span class="contact-index">${item.index}</span>
-        <span class="contact-type">${localized(item.label)}</span>
-        <a class="contact-value" href="${item.href}" target="${item.key === "email" ? "_self" : "_blank"}" rel="noreferrer">${item.value}</a>
-        <span class="contact-detail">${localized(item.detail)}</span>
-        ${item.key === "email" ? `<button class="copy-button" type="button" data-copy-email aria-label="${data.copyLabel[language]} email">${data.copyLabel[language]}</button>` : `<span class="contact-arrow" aria-hidden="true">↗</span>`}
-      </div>`).join("");
-    document.querySelector("[data-copy-email]").addEventListener("click", copyEmail);
+    const host = document.querySelector("#setup-grid");
+    host.replaceChildren();
+    data.setup.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = `setup-card accent-${item.accent}`;
+      const header = document.createElement("div");
+      header.className = "setup-card-top";
+      const symbol = document.createElement("span");
+      symbol.className = "setup-symbol";
+      symbol.textContent = item.symbol;
+      const kind = document.createElement("span");
+      kind.className = "mono-label";
+      kind.textContent = item.kind;
+      header.append(symbol, kind);
+      const title = document.createElement("h3");
+      title.textContent = localize(item.title);
+      const summary = document.createElement("p");
+      summary.textContent = localize(item.summary);
+      const items = document.createElement("div");
+      items.className = "setup-tags";
+      item.items.forEach((value) => {
+        const tag = document.createElement("span");
+        tag.textContent = value;
+        items.append(tag);
+      });
+      card.append(header, title, summary, items);
+      host.append(card);
+    });
   }
 
   function copyEmail(event) {
     const button = event.currentTarget;
-    const value = "contatoarthuralves@gmail.com";
+    const email = data.contact.find((item) => item.key === "email").value;
+    const showFeedback = () => {
+      button.textContent = data.copiedLabel[language];
+      button.classList.add("is-copied");
+      window.setTimeout(() => {
+        if (button.isConnected) {
+          button.textContent = data.copyLabel[language];
+          button.classList.remove("is-copied");
+        }
+      }, 1800);
+    };
     const fallbackCopy = () => {
       const input = document.createElement("textarea");
-      input.value = value;
+      input.value = email;
       input.setAttribute("readonly", "");
       input.style.position = "fixed";
       input.style.opacity = "0";
       document.body.append(input);
       input.select();
-      document.execCommand("copy");
+      const copied = document.execCommand("copy");
       input.remove();
+      if (copied) showFeedback();
     };
-    const write = navigator.clipboard?.writeText ? navigator.clipboard.writeText(value).catch(fallbackCopy) : Promise.resolve(fallbackCopy());
-    Promise.resolve(write).then(() => {
-      button.textContent = data.copiedLabel[language];
-      window.setTimeout(() => {
-        if (button.isConnected) button.textContent = data.copyLabel[language];
-      }, 1600);
-    });
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(email).then(showFeedback).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
   }
 
-  function updateCopyButton() {
-    const button = document.querySelector("[data-copy-email]");
-    if (button) {
-      button.textContent = data.copyLabel[language];
-      button.setAttribute("aria-label", tr("copyEmailAria"));
-    }
+  function renderContacts() {
+    const host = document.querySelector("#contact-grid");
+    host.replaceChildren();
+    data.contact.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = `contact-card contact-${item.key}`;
+      const link = document.createElement("a");
+      link.className = "contact-card-main";
+      link.href = item.href;
+      link.target = item.key === "email" ? "_self" : "_blank";
+      if (item.key !== "email") link.rel = "noopener noreferrer";
+      link.innerHTML = `<span class="contact-symbol" aria-hidden="true">${item.symbol}</span><span class="contact-label">${localize(item.label)}</span><strong>${item.value}</strong><small>${localize(item.detail)}</small>`;
+      const arrow = document.createElement("span");
+      arrow.className = "contact-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+      card.append(link, arrow);
+      if (item.key === "email") {
+        const copy = document.createElement("button");
+        copy.className = "copy-button";
+        copy.type = "button";
+        copy.textContent = data.copyLabel[language];
+        copy.setAttribute("aria-label", tr("copyEmailAria"));
+        copy.addEventListener("click", copyEmail);
+        card.append(copy);
+      }
+      host.append(card);
+    });
   }
 
   function setLanguage(nextLanguage) {
@@ -150,68 +313,19 @@
     });
     document.title = tr("docTitle");
     languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
+    renderFilters();
     renderProjects();
+    renderStages();
+    setActiveStage(activeStage);
     renderTracks();
-    renderSkills();
+    renderCapabilities();
     renderSetup();
     renderContacts();
-    updateCopyButton();
     try { localStorage.setItem("arthur-portfolio-language", language); } catch (_) {}
   }
 
-  const layerMap = { projects: projectsLayer, links: routesLayer, contours: map.querySelector(".contour-layer"), graticule: map.querySelector(".graticule-layer") };
-  document.querySelectorAll("[data-layer-toggle]").forEach((input) => {
-    input.addEventListener("change", () => {
-      layerMap[input.dataset.layerToggle].classList.toggle("is-hidden", !input.checked);
-    });
-  });
-
-  const readouts = {
-    lat: document.querySelector("#readout-lat"), lon: document.querySelector("#readout-lon"), elev: document.querySelector("#readout-elev"),
-    near: nearOutput, crosshair: document.querySelector("#cursor-crosshair")
-  };
-  const home = { x: 501, y: 264 };
-  const mapPoint = (event) => {
-    const point = map.createSVGPoint();
-    point.x = event.clientX;
-    point.y = event.clientY;
-    return point.matrixTransform(map.getScreenCTM().inverse());
-  };
-  const coordinate = (value, positiveHemisphere, negativeHemisphere) => {
-    const absolute = Math.abs(value).toFixed(5);
-    return `${absolute}°${value < 0 ? negativeHemisphere : positiveHemisphere}`;
-  };
-  function updateReadout(event) {
-    const point = mapPoint(event);
-    const normalizedX = (point.x - home.x) / 1000;
-    const normalizedY = (point.y - home.y) / 520;
-    const latitude = -3.7319 + normalizedY * 0.005;
-    const longitude = -38.5267 + normalizedX * 0.01;
-    const elevation = Math.round(16 + Math.sin(point.x / 80) * 7 + Math.cos(point.y / 57) * 5 + Math.abs(normalizedY) * 32);
-    let closest = { name: "home", distance: Math.hypot(point.x - home.x, point.y - home.y) };
-    data.projects.forEach((project) => {
-      const distance = Math.hypot(point.x - project.x, point.y - project.y);
-      if (distance < closest.distance) closest = { name: project.name, distance };
-    });
-    readouts.lat.textContent = coordinate(latitude, "N", "S");
-    readouts.lon.textContent = coordinate(longitude, "E", "W");
-    readouts.elev.textContent = `${elevation} m`;
-    readouts.near.textContent = closest.name === "home" ? tr("mapHome") : closest.name;
-    readouts.crosshair.setAttribute("transform", `translate(${point.x} ${point.y})`);
-    readouts.crosshair.classList.add("is-active");
-  }
-  function resetReadout() {
-    readouts.lat.textContent = "3.73190°S";
-    readouts.lon.textContent = "38.52670°W";
-    readouts.elev.textContent = "16 m";
-    readouts.near.textContent = tr("mapHome");
-    readouts.crosshair.classList.remove("is-active");
-  }
-  mapFrame.addEventListener("pointermove", updateReadout);
-  mapFrame.addEventListener("pointerleave", resetReadout);
-
   languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+  stressButton.addEventListener("click", runStressCheck);
   document.querySelector("#year").textContent = String(new Date().getFullYear());
-  renderMapPins();
   setLanguage(language);
 })();

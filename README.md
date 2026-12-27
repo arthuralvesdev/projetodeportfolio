@@ -1,6 +1,6 @@
 # Arthur Alves — Portfolio
 
-A bilingual, static portfolio for Arthur Alves. The site uses plain HTML, CSS, and JavaScript, with no build step or framework. Project, experience, skills, setup, and contact content lives in [`js/data.js`](js/data.js).
+A bilingual, static portfolio for Arthur Alves. The site uses plain HTML, CSS, and JavaScript with no build step or framework. It presents selected GitHub projects, engineering focus areas, workstation and homelab details, and direct contact links. English and Brazilian Portuguese are available from the language switch; the choice is saved in `localStorage`.
 
 ## Preview locally
 
@@ -14,14 +14,19 @@ Open <http://localhost:8000>. The site uses relative asset paths, so it works fr
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy.yml` publishes the repository on every push to `main` and can also be run manually. In the repository settings, open **Pages** and select **GitHub Actions** as the build and deployment source. After the first successful run, the site is available at `https://arthuralvesdev.github.io/projetodeportfolio/`.
+The workflow in `.github/workflows/deploy.yml` publishes the repository on every push to `main` and can also be run manually. In repository settings, open **Pages** and select **GitHub Actions** as the build and deployment source. The site is available at `https://arthuralvesdev.github.io/projetodeportfolio/` after a successful deployment.
 
 ## Cloudflare Pages
 
-Create a Cloudflare Pages project connected to this repository, set the production branch to `main`, and leave the build command empty. Set the build output directory to `.` (the repository root). The project is static and needs no environment variables. Cloudflare Pages can serve the same files on its generated address or a custom domain.
+Create a Cloudflare Pages project connected to this repository, set the production branch to `main`, and leave the build command empty. Set the build output directory to `.` (the repository root). The project is static and needs no environment variables.
 
 ## Editing content
 
-- Update bilingual copy, repository descriptions, skill groups, setup cards, or contact endpoints in `js/data.js`.
-- Project pins are generated from the same project records used in the projects table.
-- Keep links and asset references relative so deployments under `/projetodeportfolio/` continue to work.
+- Update bilingual copy, project records, career tracks, skills, setup cards, and contact endpoints in [`js/data.js`](js/data.js).
+- Project area and language filters are generated from the project records in that file.
+- `experience.roles` is intentionally empty until Arthur adds specific company and date details.
+- Keep asset references relative so deployments under `/projetodeportfolio/` continue to work.
+
+## Version backup
+
+The original cartographic portfolio is preserved on GitHub at branch [`backup/v1-cartographic`](https://github.com/arthuralvesdev/projetodeportfolio/tree/backup/v1-cartographic) and tag [`v1-backup`](https://github.com/arthuralvesdev/projetodeportfolio/tree/v1-backup).
