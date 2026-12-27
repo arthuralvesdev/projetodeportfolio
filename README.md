@@ -1,6 +1,6 @@
 # Arthur Alves — Portfolio
 
-A bilingual, static portfolio for Arthur Alves. The site uses plain HTML, CSS, and JavaScript with no build step or framework. It presents selected GitHub projects, engineering focus areas, workstation and homelab details, and direct contact links. English and Brazilian Portuguese are available from the language switch; the choice is saved in `localStorage`.
+A bilingual, static portfolio for Arthur Alves. The site uses plain HTML, CSS, and JavaScript with no build step or framework. It presents selected public, non-fork GitHub projects, engineering focus areas, workstation and homelab details, and direct contact links. English and Brazilian Portuguese are available from the language switch; the choice is saved in `localStorage`.
 
 ## Preview locally
 
@@ -22,7 +22,7 @@ Create a Cloudflare Pages project connected to this repository, set the producti
 
 ## Editing content
 
-- Update bilingual copy, project records, career tracks, skills, setup cards, and contact endpoints in [`js/data.js`](js/data.js).
+- Update bilingual copy, public project records, career tracks, skills, setup cards, and contact endpoints in [`js/data.js`](js/data.js).
 - Project area and language filters are generated from the project records in that file.
 - `experience.roles` is intentionally empty until Arthur adds specific company and date details.
 - Keep asset references relative so deployments under `/projetodeportfolio/` continue to work.
