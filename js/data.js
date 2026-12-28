@@ -25,35 +25,35 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      id: "P-04", name: "ofertasmonitor", tech: "Python · Telegram", x: 310, y: 388,
-      url: "https://github.com/arthuralvesdev/ofertasmonitor",
+      id: "P-04", name: "investvision", tech: "React Native · Expo", x: 310, y: 388,
+      url: "https://github.com/arthuralvesdev/investvision",
       description: {
-        en: "Telegram bot that monitors deals, coupons, and price drops.",
-        pt: "Bot do Telegram para monitorar ofertas, cupons e quedas de preço."
+        en: "Mobile app for tracking personal investments, with portfolio summaries, return calculations, charts, and local persistence.",
+        pt: "Aplicativo mobile para acompanhar investimentos pessoais, com resumo da carteira, cálculos de rentabilidade, gráficos e persistência local."
       }
     },
     {
-      id: "P-05", name: "job-application-skill", tech: "TypeScript", x: 885, y: 259,
-      url: "https://github.com/arthuralvesdev/job-application-skill",
+      id: "P-05", name: "DataInvestidores", tech: "Python · data analysis", x: 885, y: 259,
+      url: "https://github.com/arthuralvesdev/DataInvestidores",
       description: {
-        en: "Computer-use agent skill for job applications, with a summary for each role.",
-        pt: "Skill de agente com uso do computador para candidaturas, com resumo por vaga."
+        en: "Python analysis of Brazilian market and Treasury Direct investor data, producing financial dashboards and written summaries.",
+        pt: "Análise em Python de dados do mercado brasileiro e de investidores do Tesouro Direto, com geração de painéis e resumos."
       }
     },
     {
-      id: "P-06", name: "cachyos-ansible", tech: "Ansible · Shell", x: 215, y: 283,
-      url: "https://github.com/arthuralvesdev/cachyos-ansible",
+      id: "P-06", name: "clone-tabnews", tech: "Next.js · React", x: 215, y: 283,
+      url: "https://github.com/arthuralvesdev/clone-tabnews",
       description: {
-        en: "Reproducible CachyOS workstation configuration managed with Ansible.",
-        pt: "Configuração reproduzível de estação CachyOS gerenciada com Ansible."
+        en: "A Next.js and React learning project based on the TabNews publishing platform.",
+        pt: "Projeto de estudo com Next.js e React inspirado na plataforma de publicação TabNews."
       }
     },
     {
-      id: "P-07", name: "windows-powershell", tech: "PowerShell", x: 678, y: 432,
-      url: "https://github.com/arthuralvesdev/windows-powershell",
+      id: "P-07", name: "7cantos-app", tech: "PHP · Laravel", x: 678, y: 432,
+      url: "https://github.com/arthuralvesdev/7cantos-app",
       description: {
-        en: "Reproducible Windows 11 workstation configuration using pure PowerShell.",
-        pt: "Configuração reproduzível de estação Windows 11 usando apenas PowerShell."
+        en: "Laravel web application built with PHP, Blade templates, and a Vite-powered frontend.",
+        pt: "Aplicação web Laravel desenvolvida com PHP, templates Blade e frontend integrado ao Vite."
       }
     }
   ],
