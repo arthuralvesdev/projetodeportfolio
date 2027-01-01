@@ -20,12 +20,30 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          for file in js/*.js; do
+            node --check "$file"
+          done
+      - name: Validate HTML structure, links, and assets
+        run: python3 .github/scripts/validate-site.py
+      - name: Package public site files
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r index.html styles.css js _site/
+          for optional in cv.html robots.txt sitemap.xml assets; do
+            if [ -e "$optional" ]; then
+              cp -r "$optional" _site/
+            fi
+          done
+          ls -la _site
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     environment:
