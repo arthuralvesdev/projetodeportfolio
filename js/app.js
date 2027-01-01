@@ -264,6 +264,31 @@
       </article>`).join("");
   }
 
+  function renderTimeline() {
+    const timeline = document.querySelector("#experience-timeline");
+    if (!timeline || !data.experience) return;
+    timeline.innerHTML = data.experience.map((item) => `
+      <li class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-index">${item.index}</span>
+          <span class="timeline-period">${localized(item.period)}</span>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3>${localized(item.role)}</h3>
+            <span class="timeline-scope">${localized(item.scope)}</span>
+          </div>
+          <p>${localized(item.summary)}</p>
+          <ul>${item.highlights[language].map((point) => `<li>${point}</li>`).join("")}</ul>
+        </div>
+      </li>`).join("");
+  }
+
+  function updateCvLink() {
+    const cvLink = document.querySelector("#cv-link");
+    if (cvLink) cvLink.setAttribute("href", `cv.html?lang=${language}`);
+  }
+
   function renderSkills() {
     document.querySelector("#skills-grid").innerHTML = data.skills.map((group, index) => `
       <article class="skill-group ${group.accent}">
@@ -365,7 +390,9 @@
     languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
     renderProjects();
     renderTracks();
+    renderTimeline();
     renderSkills();
+    updateCvLink();
     renderSetup();
     renderContacts();
     updateCopyButton();
