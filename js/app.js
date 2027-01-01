@@ -240,8 +240,15 @@
       input.remove();
     };
     const write = navigator.clipboard?.writeText ? navigator.clipboard.writeText(value).catch(fallbackCopy) : Promise.resolve(fallbackCopy());
+    const statusNode = document.querySelector("#copy-status");
     Promise.resolve(write).then(() => {
       button.textContent = data.copiedLabel[language];
+      if (statusNode) {
+        statusNode.textContent = "";
+        window.requestAnimationFrame(() => {
+          statusNode.textContent = tr("emailCopiedStatus");
+        });
+      }
       window.setTimeout(() => {
         if (button.isConnected) button.textContent = data.copyLabel[language];
       }, 1600);
