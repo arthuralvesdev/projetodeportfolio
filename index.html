@@ -20,19 +20,22 @@
         <span class="brand-mark">AA</span>
         <span class="brand-label"><strong>ARTHUR ALVES</strong><small data-i18n="headerKicker">FIELD NOTES / 01</small></span>
       </a>
-      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
         <a href="#projects"><span>01</span><span data-i18n="navProjects">Projects</span></a>
         <a href="#experience"><span>02</span><span data-i18n="navExperience">Experience</span></a>
         <a href="#setup"><span>03</span><span data-i18n="navSetup">Setup</span></a>
         <a href="#contact"><span>04</span><span data-i18n="navContact">Contact</span></a>
       </nav>
       <div class="header-tools">
-        <span class="availability"><i></i><span data-i18n="openToWork">OPEN TO GOOD WORK</span></span>
+        <span class="availability"><i></i><span data-i18n="openToWork">BUILD · TEST · IMPROVE</span></span>
         <div class="language-switch" role="group" aria-label="Language" data-i18n-aria="languageAria">
           <button type="button" data-language="en" aria-pressed="true">EN</button>
           <span>/</span>
           <button type="button" data-language="pt" aria-pressed="false">PT</button>
         </div>
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation menu">
+          <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </header>
 
@@ -57,7 +60,8 @@
       <section class="map-section wrap" aria-label="Interactive project map">
         <div class="map-topline"><div><span class="map-tag">FIG. 01</span><span data-i18n="mapCaption">PROJECT TERRAIN / CEARÁ, BRASIL</span></div><span class="map-live"><i></i><span data-i18n="mapLive">LIVE SURVEY</span></span></div>
         <div class="map-frame" id="map-frame" aria-label="Interactive project map" data-i18n-aria="mapAria">
-          <svg id="terrain-map" viewBox="0 0 1000 520" role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid slice">
+          <div class="map-viewport" id="map-viewport">
+          <svg id="terrain-map" viewBox="0 0 1000 520" role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid meet">
             <title id="map-title" data-i18n="mapTitle">Topographic map of Arthur Alves’ engineering portfolio</title>
             <desc id="map-desc" data-i18n="mapDescription">An interactive contour map with markers for the home location and selected projects.</desc>
             <defs>
@@ -103,7 +107,7 @@
               <path d="M358 367c12-14 29-21 44-16 17 5 24 18 41 16 19-2 25-21 45-18 18 3 23 24 43 23 16 0 26-14 41-9 16 5 17 22 34 24 13 1 23-8 35-4"/>
             </g>
             <g class="map-layer route-layer" data-map-layer="links" aria-hidden="true"></g>
-            <g class="map-layer projects-layer" data-map-layer="projects" aria-hidden="true"></g>
+            <g class="map-layer projects-layer" data-map-layer="projects"></g>
             <g class="map-layer home-layer" aria-hidden="true">
               <circle class="home-ring" cx="501" cy="264" r="25"/>
               <circle class="home-ring home-ring-delay" cx="501" cy="264" r="25"/>
@@ -114,6 +118,7 @@
             <text class="map-coordinate" x="30" y="35">03°43′55″S / 038°31′36″W</text>
             <text class="map-coordinate map-coordinate-right" x="970" y="35" text-anchor="end">N  ↑</text>
           </svg>
+          </div>
           <div class="map-control-panel">
             <span class="panel-title" data-i18n="mapLayers">MAP LAYERS</span>
             <label><input type="checkbox" data-layer-toggle="projects" checked><span class="toggle-box"></span><span data-i18n="layerProjects">Projects</span></label>
@@ -130,13 +135,16 @@
             <div><span data-i18n="readoutNear">NEAR</span><strong id="readout-near">home</strong></div>
           </div>
           <div class="map-hover-note" data-i18n="mapHover">MOVE YOUR CURSOR ACROSS THE SURVEY</div>
+          <div class="map-pan-hint" data-i18n="mapPanHint">SWIPE HORIZONTALLY TO EXPLORE ALL PINS</div>
         </div>
       </section>
 
       <section class="layer-section wrap projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading"><div class="section-number orange" data-i18n="layer01">LAYER 01</div><div class="section-title-block"><div class="section-overline" data-i18n="projectsOverline">SELECTED REPOSITORIES / 08 RECORDS</div><h2 id="projects-title" data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsIntro">Small tools and full systems, built to solve a real problem.</p></div><div class="heading-mark orange-mark">↘</div></div>
+        <div class="section-heading"><div class="section-number orange" data-i18n="layer01">LAYER 01</div><div class="section-title-block"><div class="section-overline" id="projects-overline">SELECTED PROJECTS / 10 RECORDS</div><h2 id="projects-title" data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsIntro">Products, automation tools, and study projects, built to solve real problems.</p></div><div class="heading-mark orange-mark">↘</div></div>
+        <div class="featured-header"><span class="mono-label" data-i18n="featuredLabel">FEATURED CASE STUDIES</span><span class="thin-rule"></span><span class="mono-label muted" data-i18n="featuredSub">PRODUCTS &amp; AUTOMATION</span></div>
+        <div class="featured-grid" id="featured-grid"></div>
         <div class="table-wrap"><table class="project-table"><thead><tr><th data-i18n="colId">ID</th><th data-i18n="colName">Name</th><th data-i18n="colTech">Primary tech</th><th data-i18n="colDescription">Description</th><th><span class="sr-only" data-i18n="colLink">Link</span>↗</th></tr></thead><tbody id="project-rows"></tbody></table></div>
-        <div class="section-footnote"><span><i class="footnote-dot"></i><span data-i18n="projectsNote">PROJECT MARKERS ARE LINKED TO REPOSITORIES</span></span><a href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="allRepos">View all repositories</span><span>↗</span></a></div>
+        <div class="section-footnote"><span><i class="footnote-dot"></i><span data-i18n="projectsNote">PUBLIC PROJECTS OPEN REPOSITORIES · PRIVATE PROJECTS OPEN FIELD DOSSIERS</span></span><a href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="allRepos">View all repositories</span><span>↗</span></a></div>
       </section>
 
       <section class="layer-section wrap experience-section" id="experience" aria-labelledby="experience-title">
@@ -156,8 +164,30 @@
       <section class="layer-section wrap contact-section" id="contact" aria-labelledby="contact-title">
         <div class="section-heading"><div class="section-number violet" data-i18n="layer04">LAYER 04</div><div class="section-title-block"><div class="section-overline" data-i18n="contactOverline">OPEN CHANNELS / CEARÁ, BRASIL</div><h2 id="contact-title" data-i18n="contactTitle">Contact</h2><p data-i18n="contactIntro">For thoughtful conversations about backend, testing, or systems.</p></div><div class="heading-mark violet-mark">↗</div></div>
         <div class="contact-list" id="contact-list"></div>
+        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
       </section>
     </main>
     <footer class="site-footer wrap"><a class="footer-brand" href="#top"><span>AA</span><strong>ARTHUR ALVES</strong></a><p data-i18n="footerLine">BUILT WITH CURIOSITY / TESTED WITH INTENT</p><a class="back-top" href="#top"><span data-i18n="backTop">BACK TO TOP</span><span>↑</span></a><div class="footer-bottom"><span>© <span id="year">2026</span> ARTHUR ALVES</span><span data-i18n="footerLocation">CEARÁ, BRASIL · 03.7319°S 38.5267°W</span><span data-i18n="footerEdition">FIELD NOTES / EDITION 01</span></div></footer>
+    <dialog class="dossier-dialog" id="dossier-modal" aria-labelledby="dossier-title">
+      <div class="dossier-panel">
+        <div class="dossier-head">
+          <div class="dossier-meta-row">
+            <span class="dossier-id" id="dossier-id">P-01</span>
+            <span class="dossier-kicker" data-i18n="dossierKicker">FIELD DOSSIER</span>
+            <span class="visibility-badge" id="dossier-visibility"></span>
+          </div>
+          <button class="dossier-close" type="button" id="dossier-close" aria-label="Close dossier" data-i18n-aria="dossierCloseAria">✕</button>
+        </div>
+        <div class="dossier-body">
+          <h2 id="dossier-title"></h2>
+          <div class="dossier-tags" id="dossier-tags"></div>
+          <p class="dossier-summary" id="dossier-summary"></p>
+          <div class="dossier-section-label" data-i18n="dossierHighlights">KEY HIGHLIGHTS</div>
+          <ul class="dossier-highlights" id="dossier-highlights"></ul>
+          <p class="dossier-privacy-note" id="dossier-privacy-note" hidden></p>
+        </div>
+        <div class="dossier-foot" id="dossier-foot"></div>
+      </div>
+    </dialog>
   </body>
 </html>
