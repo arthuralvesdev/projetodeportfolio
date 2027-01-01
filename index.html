@@ -134,9 +134,11 @@
       </section>
 
       <section class="layer-section wrap projects-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading"><div class="section-number orange" data-i18n="layer01">LAYER 01</div><div class="section-title-block"><div class="section-overline" data-i18n="projectsOverline">SELECTED REPOSITORIES / 08 RECORDS</div><h2 id="projects-title" data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsIntro">Small tools and full systems, built to solve a real problem.</p></div><div class="heading-mark orange-mark">↘</div></div>
+        <div class="section-heading"><div class="section-number orange" data-i18n="layer01">LAYER 01</div><div class="section-title-block"><div class="section-overline" id="projects-overline">SELECTED PROJECTS / 10 RECORDS</div><h2 id="projects-title" data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsIntro">Products, automation tools, and study projects, built to solve real problems.</p></div><div class="heading-mark orange-mark">↘</div></div>
+        <div class="featured-header"><span class="mono-label" data-i18n="featuredLabel">FEATURED CASE STUDIES</span><span class="thin-rule"></span><span class="mono-label muted" data-i18n="featuredSub">PRODUCTS &amp; AUTOMATION</span></div>
+        <div class="featured-grid" id="featured-grid"></div>
         <div class="table-wrap"><table class="project-table"><thead><tr><th data-i18n="colId">ID</th><th data-i18n="colName">Name</th><th data-i18n="colTech">Primary tech</th><th data-i18n="colDescription">Description</th><th><span class="sr-only" data-i18n="colLink">Link</span>↗</th></tr></thead><tbody id="project-rows"></tbody></table></div>
-        <div class="section-footnote"><span><i class="footnote-dot"></i><span data-i18n="projectsNote">PROJECT MARKERS ARE LINKED TO REPOSITORIES</span></span><a href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="allRepos">View all repositories</span><span>↗</span></a></div>
+        <div class="section-footnote"><span><i class="footnote-dot"></i><span data-i18n="projectsNote">PUBLIC PROJECTS OPEN REPOSITORIES · PRIVATE PROJECTS OPEN FIELD DOSSIERS</span></span><a href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="allRepos">View all repositories</span><span>↗</span></a></div>
       </section>
 
       <section class="layer-section wrap experience-section" id="experience" aria-labelledby="experience-title">
@@ -159,5 +161,26 @@
       </section>
     </main>
     <footer class="site-footer wrap"><a class="footer-brand" href="#top"><span>AA</span><strong>ARTHUR ALVES</strong></a><p data-i18n="footerLine">BUILT WITH CURIOSITY / TESTED WITH INTENT</p><a class="back-top" href="#top"><span data-i18n="backTop">BACK TO TOP</span><span>↑</span></a><div class="footer-bottom"><span>© <span id="year">2026</span> ARTHUR ALVES</span><span data-i18n="footerLocation">CEARÁ, BRASIL · 03.7319°S 38.5267°W</span><span data-i18n="footerEdition">FIELD NOTES / EDITION 01</span></div></footer>
+    <dialog class="dossier-dialog" id="dossier-modal" aria-labelledby="dossier-title">
+      <div class="dossier-panel">
+        <div class="dossier-head">
+          <div class="dossier-meta-row">
+            <span class="dossier-id" id="dossier-id">P-01</span>
+            <span class="dossier-kicker" data-i18n="dossierKicker">FIELD DOSSIER</span>
+            <span class="visibility-badge" id="dossier-visibility"></span>
+          </div>
+          <button class="dossier-close" type="button" id="dossier-close" aria-label="Close dossier" data-i18n-aria="dossierCloseAria">✕</button>
+        </div>
+        <div class="dossier-body">
+          <h2 id="dossier-title"></h2>
+          <div class="dossier-tags" id="dossier-tags"></div>
+          <p class="dossier-summary" id="dossier-summary"></p>
+          <div class="dossier-section-label" data-i18n="dossierHighlights">KEY HIGHLIGHTS</div>
+          <ul class="dossier-highlights" id="dossier-highlights"></ul>
+          <p class="dossier-privacy-note" id="dossier-privacy-note" hidden></p>
+        </div>
+        <div class="dossier-foot" id="dossier-foot"></div>
+      </div>
+    </dialog>
   </body>
 </html>

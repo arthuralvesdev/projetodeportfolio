@@ -3,12 +3,18 @@
   const languages = data.translations;
   const languageButtons = [...document.querySelectorAll("[data-language]")];
   const tableBody = document.querySelector("#project-rows");
+  const featuredGrid = document.querySelector("#featured-grid");
+  const projectsOverline = document.querySelector("#projects-overline");
+  const dossierModal = document.querySelector("#dossier-modal");
+  const dossierClose = document.querySelector("#dossier-close");
   const map = document.querySelector("#terrain-map");
   const mapFrame = document.querySelector("#map-frame");
   const routesLayer = map.querySelector("[data-map-layer='links']");
   const projectsLayer = map.querySelector("[data-map-layer='projects']");
   const nearOutput = document.querySelector("#readout-near");
   let language = "en";
+  let activeDossierId = null;
+  let lastDossierTrigger = null;
 
   try {
     const saved = localStorage.getItem("arthur-portfolio-language");
@@ -19,16 +25,122 @@
 
   const tr = (key) => languages[language][key] || key;
   const localized = (value) => typeof value === "string" ? value : value[language];
+  const categoryLabel = (category) => {
+    const mapKey = { product: "catProduct", automation: "catAutomation", mobile: "catMobile", study: "catStudy" };
+    return tr(mapKey[category] || category);
+  };
+  const visibilityLabel = (visibility) => tr(visibility === "private" ? "visibilityPrivate" : "visibilityPublic");
+  const padCount = (count) => String(count).padStart(2, "0");
+
+  function updateProjectsOverline(count = data.projects.length) {
+    if (projectsOverline) {
+      projectsOverline.textContent = `${tr("projectsOverlinePrefix")} / ${padCount(count)} ${tr("projectsOverlineUnit")}`;
+    }
+  }
+
+  function renderFeaturedProjects() {
+    if (!featuredGrid) return;
+    const featured = data.projects.filter((project) => project.featured);
+    featuredGrid.innerHTML = featured.map((project) => `
+      <article class="case-card" data-project-card="${project.id}">
+        <div class="case-card-top">
+          <span class="case-card-id">${project.id} · ${categoryLabel(project.category)}</span>
+          <span class="visibility-badge ${project.visibility}">${visibilityLabel(project.visibility)}</span>
+        </div>
+        <h3>${project.name}</h3>
+        <div class="case-card-meta">
+          <span class="tech-label">${project.tech}</span>
+          <span class="case-status">${localized(project.status)}</span>
+        </div>
+        <p>${localized(project.description)}</p>
+        <div class="case-card-actions">
+          <button type="button" class="dossier-trigger" data-open-dossier="${project.id}">${tr("openDossier")} <span aria-hidden="true">→</span></button>
+          ${project.url ? `<a class="case-repo-link" href="${project.url}" target="_blank" rel="noreferrer" aria-label="${tr("openProject")}: ${project.name}">GitHub ↗</a>` : ""}
+        </div>
+      </article>`).join("");
+  }
 
   function renderProjects() {
-    tableBody.innerHTML = data.projects.map((project) => `
+    updateProjectsOverline(data.projects.length);
+    renderFeaturedProjects();
+    tableBody.innerHTML = data.projects.map((project) => {
+      const isPrivate = project.visibility === "private" || !project.url;
+      const nameControl = isPrivate
+        ? `<button type="button" class="project-name project-name-btn" data-open-dossier="${project.id}">${project.name}<span aria-hidden="true">→</span></button>`
+        : `<a class="project-name" href="${project.url}" target="_blank" rel="noreferrer">${project.name}<span aria-hidden="true">↗</span></a>`;
+      const actionControl = isPrivate
+        ? `<button type="button" class="row-link" data-open-dossier="${project.id}" aria-label="${tr("openDossier")}: ${project.name}">☰</button>`
+        : `<a class="row-link" href="${project.url}" target="_blank" rel="noreferrer" aria-label="${tr("openProject")}: ${project.name}">↗</a>`;
+      return `
       <tr data-project-row="${project.id}">
         <td data-label="${tr("colId")}" class="project-id">${project.id}</td>
-        <td data-label="${tr("colName")}"><a class="project-name" href="${project.url}" target="_blank" rel="noreferrer">${project.name}<span aria-hidden="true">↗</span></a></td>
+        <td data-label="${tr("colName")}">
+          <div class="project-name-cell">
+            ${nameControl}
+            <span class="visibility-badge ${project.visibility}">${visibilityLabel(project.visibility)}</span>
+          </div>
+        </td>
         <td data-label="${tr("colTech")}"><span class="tech-label">${project.tech}</span></td>
         <td data-label="${tr("colDescription")}" class="project-description">${localized(project.description)}</td>
-        <td data-label="${tr("colLink")}"><a class="row-link" href="${project.url}" target="_blank" rel="noreferrer" aria-label="${tr("openProject")}: ${project.name}">↗</a></td>
-      </tr>`).join("");
+        <td data-label="${tr("colLink")}">${actionControl}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderDossierContent(project) {
+    if (!dossierModal || !project) return;
+    document.querySelector("#dossier-id").textContent = project.id;
+    const visBadge = document.querySelector("#dossier-visibility");
+    visBadge.textContent = visibilityLabel(project.visibility);
+    visBadge.className = `visibility-badge ${project.visibility}`;
+    document.querySelector("#dossier-title").textContent = project.name;
+    document.querySelector("#dossier-tags").innerHTML = `
+      <span class="tech-label">${project.tech}</span>
+      <span class="dossier-chip">${categoryLabel(project.category)}</span>
+      <span class="dossier-chip">${localized(project.status)}</span>
+    `;
+    document.querySelector("#dossier-summary").textContent = localized(project.description);
+    const highlights = (project.highlights && project.highlights[language]) || [];
+    document.querySelector("#dossier-highlights").innerHTML = highlights.map((item) => `<li>${item}</li>`).join("");
+    const privacyNote = document.querySelector("#dossier-privacy-note");
+    if (project.visibility === "private" || !project.url) {
+      privacyNote.textContent = tr("dossierPrivateNote");
+      privacyNote.hidden = false;
+    } else {
+      privacyNote.hidden = true;
+    }
+    const foot = document.querySelector("#dossier-foot");
+    foot.innerHTML = project.url
+      ? `<a class="dossier-primary-btn" href="${project.url}" target="_blank" rel="noreferrer">${tr("dossierOpenRepo")} <span aria-hidden="true">↗</span></a>`
+      : `<a class="dossier-primary-btn" href="#contact" data-close-dossier>${tr("dossierDiscuss")} <span aria-hidden="true">↗</span></a>`;
+  }
+
+  function openDossier(projectId, triggerEl) {
+    const project = data.projects.find((item) => item.id === projectId);
+    if (!project || !dossierModal) return;
+    activeDossierId = projectId;
+    lastDossierTrigger = triggerEl || document.activeElement;
+    renderDossierContent(project);
+    if (typeof dossierModal.showModal === "function") {
+      if (!dossierModal.open) dossierModal.showModal();
+    } else {
+      dossierModal.setAttribute("open", "");
+    }
+    dossierClose?.focus();
+  }
+
+  function closeDossier() {
+    if (!dossierModal) return;
+    if (typeof dossierModal.close === "function" && dossierModal.open) {
+      dossierModal.close();
+    } else {
+      dossierModal.removeAttribute("open");
+    }
+    activeDossierId = null;
+    if (lastDossierTrigger && typeof lastDossierTrigger.focus === "function" && lastDossierTrigger.isConnected) {
+      lastDossierTrigger.focus();
+    }
+    lastDossierTrigger = null;
   }
 
   function renderMapPins() {
@@ -41,9 +153,14 @@
       routesLayer.append(route);
 
       const pin = document.createElementNS("http://www.w3.org/2000/svg", "a");
-      pin.setAttribute("href", project.url);
-      pin.setAttribute("target", "_blank");
-      pin.setAttribute("rel", "noreferrer");
+      if (project.url) {
+        pin.setAttribute("href", project.url);
+        pin.setAttribute("target", "_blank");
+        pin.setAttribute("rel", "noreferrer");
+      } else {
+        pin.setAttribute("href", `#dossier-${project.id}`);
+        pin.setAttribute("data-open-dossier", project.id);
+      }
       pin.setAttribute("class", "map-pin");
       pin.setAttribute("data-project-id", project.id);
       pin.setAttribute("aria-label", `${project.id}: ${project.name}`);
@@ -156,7 +273,36 @@
     renderSetup();
     renderContacts();
     updateCopyButton();
+    if (activeDossierId) {
+      const current = data.projects.find((item) => item.id === activeDossierId);
+      if (current) renderDossierContent(current);
+    }
     try { localStorage.setItem("arthur-portfolio-language", language); } catch (_) {}
+  }
+
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open-dossier]");
+    if (trigger) {
+      event.preventDefault();
+      openDossier(trigger.dataset.openDossier, trigger);
+      return;
+    }
+    if (event.target.closest("[data-close-dossier]")) {
+      closeDossier();
+    }
+  });
+
+  if (dossierClose) {
+    dossierClose.addEventListener("click", closeDossier);
+  }
+  if (dossierModal) {
+    dossierModal.addEventListener("click", (event) => {
+      if (event.target === dossierModal) closeDossier();
+    });
+    dossierModal.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeDossier();
+    });
   }
 
   const layerMap = { projects: projectsLayer, links: routesLayer, contours: map.querySelector(".contour-layer"), graticule: map.querySelector(".graticule-layer") };

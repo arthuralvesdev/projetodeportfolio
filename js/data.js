@@ -1,67 +1,269 @@
 window.PORTFOLIO_DATA = {
   projects: [
     {
-      id: "P-01", name: "tgupsend", tech: "Python · PySide6", x: 166, y: 144,
+      id: "P-01",
+      name: "FinRats",
+      tech: "C# · .NET · ASP.NET Core",
+      x: 315,
+      y: 165,
+      url: null,
+      category: "product",
+      featured: true,
+      visibility: "private",
+      status: { en: "Active product", pt: "Produto ativo" },
+      description: {
+        en: "Personal finance and goal-tracking platform built with .NET backend services, domain boundaries, and automated quality checks.",
+        pt: "Plataforma de finanças pessoais e metas construída com serviços backend em .NET, limites claros de domínio e verificações automatizadas de qualidade."
+      },
+      highlights: {
+        en: [
+          "Modular ASP.NET Core API designed around clear financial domain boundaries and predictable contracts.",
+          "Automated test coverage focused on edge cases, balance calculations, and regression safety.",
+          "Private product repository — architectural decisions and quality strategy shared as a case study."
+        ],
+        pt: [
+          "API modular em ASP.NET Core desenhada com limites claros de domínio financeiro e contratos previsíveis.",
+          "Cobertura de testes automatizados focada em casos de borda, cálculos de saldo e prevenção de regressões.",
+          "Repositório privado de produto — decisões arquiteturais e estratégia de qualidade apresentadas como estudo de caso."
+        ]
+      }
+    },
+    {
+      id: "P-02",
+      name: "tgupsend",
+      tech: "Python · PySide6 · FFmpeg",
+      x: 155,
+      y: 145,
       url: "https://github.com/arthuralvesdev/tgupsend",
+      category: "automation",
+      featured: true,
+      visibility: "public",
+      status: { en: "Open source", pt: "Código aberto" },
       description: {
-        en: "Automated Telegram media uploader with multi-folder monitoring and GPU video compression.",
-        pt: "Envio automatizado de mídia para o Telegram, com monitoramento de pastas e compressão de vídeo via GPU."
+        en: "Automated Telegram media uploader with multi-folder monitoring and GPU-accelerated video compression.",
+        pt: "Envio automatizado de mídia para o Telegram, com monitoramento de múltiplas pastas e compressão de vídeo acelerada por GPU."
+      },
+      highlights: {
+        en: [
+          "Watches multiple local directories and queues media automatically without blocking the desktop UI.",
+          "Integrates FFmpeg with hardware-accelerated encoding profiles to respect Telegram size limits.",
+          "Public repository with desktop interface built in PySide6 for reliable day-to-day automation."
+        ],
+        pt: [
+          "Monitora múltiplas pastas locais e enfileira mídias automaticamente sem travar a interface desktop.",
+          "Integra FFmpeg com perfis de codificação acelerados por GPU para respeitar os limites do Telegram.",
+          "Repositório público com interface desktop em PySide6 voltada para automação confiável no dia a dia."
+        ]
       }
     },
     {
-      id: "P-02", name: "lgcontrolapp", tech: "Dart · Flutter", x: 824, y: 131,
-      url: "https://github.com/arthuralvesdev/lgcontrolapp",
+      id: "P-03",
+      name: "WinDuo",
+      tech: "C# · .NET · Windows",
+      x: 655,
+      y: 148,
+      url: null,
+      category: "product",
+      featured: true,
+      visibility: "private",
+      status: { en: "Private product", pt: "Produto privado" },
       description: {
-        en: "Mobile-first remote control application for LG webOS televisions.",
-        pt: "Aplicativo de controle remoto com foco em dispositivos móveis para TVs LG com webOS."
+        en: "Windows desktop utility engineered in C# and .NET to streamline dual-workspace workflows with a reliability-first design.",
+        pt: "Utilitário desktop para Windows desenvolvido em C# e .NET para simplificar fluxos em dois ambientes com foco em confiabilidade."
+      },
+      highlights: {
+        en: [
+          "Native Windows integration built in C#/.NET prioritizing low overhead and predictable system behavior.",
+          "Structured around defensive error handling and repeatable test scenarios for OS-level edge cases.",
+          "Private product — source code is not published; field notes summarize scope and engineering choices."
+        ],
+        pt: [
+          "Integração nativa com Windows em C#/.NET priorizando baixo consumo e comportamento previsível do sistema.",
+          "Estruturado com tratamento defensivo de falhas e cenários repetíveis de teste para casos de borda do sistema operacional.",
+          "Produto privado — o código-fonte não é público; o dossiê resume escopo e decisões de engenharia."
+        ]
       }
     },
     {
-      id: "P-03", name: "lgmenubar", tech: "Swift", x: 752, y: 350,
-      url: "https://github.com/arthuralvesdev/lgmenubar",
-      description: {
-        en: "Native menu bar remote for LG webOS TVs on Linux and macOS.",
-        pt: "Controle remoto nativo na barra de menu para TVs LG com webOS no Linux e macOS."
-      }
-    },
-    {
-      id: "P-04", name: "investvision", tech: "React Native · Expo", x: 310, y: 388,
-      url: "https://github.com/arthuralvesdev/investvision",
-      description: {
-        en: "Mobile app for tracking personal investments, with portfolio summaries, return calculations, charts, and local persistence.",
-        pt: "Aplicativo mobile para acompanhar investimentos pessoais, com resumo da carteira, cálculos de rentabilidade, gráficos e persistência local."
-      }
-    },
-    {
-      id: "P-05", name: "DataInvestidores", tech: "Python · data analysis", x: 885, y: 259,
-      url: "https://github.com/arthuralvesdev/DataInvestidores",
-      description: {
-        en: "Python analysis of Brazilian market and Treasury Direct investor data, producing financial dashboards and written summaries.",
-        pt: "Análise em Python de dados do mercado brasileiro e de investidores do Tesouro Direto, com geração de painéis e resumos."
-      }
-    },
-    {
-      id: "P-06", name: "clone-tabnews", tech: "Next.js · React", x: 215, y: 283,
-      url: "https://github.com/arthuralvesdev/clone-tabnews",
-      description: {
-        en: "A Next.js and React learning project based on the TabNews publishing platform.",
-        pt: "Projeto de estudo com Next.js e React inspirado na plataforma de publicação TabNews."
-      }
-    },
-    {
-      id: "P-07", name: "7cantos-app", tech: "PHP · Laravel", x: 678, y: 432,
-      url: "https://github.com/arthuralvesdev/7cantos-app",
-      description: {
-        en: "Laravel web application built with PHP, Blade templates, and a Vite-powered frontend.",
-        pt: "Aplicação web Laravel desenvolvida com PHP, templates Blade e frontend integrado ao Vite."
-      }
-    },
-    {
-      id: "P-08", name: "ofertasmonitor", tech: "Python · Telegram", x: 435, y: 118,
+      id: "P-04",
+      name: "ofertasmonitor",
+      tech: "Python · Telegram",
+      x: 455,
+      y: 118,
       url: "https://github.com/arthuralvesdev/ofertasmonitor",
+      category: "automation",
+      featured: false,
+      visibility: "public",
+      status: { en: "Open source", pt: "Código aberto" },
       description: {
         en: "Telegram bot that monitors deals, coupons, and price drops.",
         pt: "Bot do Telegram para monitorar ofertas, cupons e quedas de preço."
+      },
+      highlights: {
+        en: [
+          "Tracks price changes and coupon rules to send filtered alerts directly to Telegram.",
+          "Built for continuous background polling with clear separation between scrapers and notification logic."
+        ],
+        pt: [
+          "Acompanha variações de preço e regras de cupons para enviar alertas filtrados diretamente no Telegram.",
+          "Construído para execução contínua em segundo plano com separação clara entre coleta e notificação."
+        ]
+      }
+    },
+    {
+      id: "P-05",
+      name: "lgcontrolapp",
+      tech: "Dart · Flutter",
+      x: 775,
+      y: 195,
+      url: "https://github.com/arthuralvesdev/lgcontrolapp",
+      category: "mobile",
+      featured: false,
+      visibility: "public",
+      status: { en: "Open source", pt: "Código aberto" },
+      description: {
+        en: "Mobile-first remote control application for LG webOS televisions.",
+        pt: "Aplicativo de controle remoto com foco em dispositivos móveis para TVs LG com webOS."
+      },
+      highlights: {
+        en: [
+          "Communicates with LG webOS TVs over the local network via WebSocket commands.",
+          "Mobile-first Flutter layout focused on quick one-handed navigation and low-latency actions."
+        ],
+        pt: [
+          "Comunica-se com TVs LG webOS na rede local por meio de comandos WebSocket.",
+          "Layout Flutter mobile-first pensado para navegação rápida com uma mão e resposta imediata."
+        ]
+      }
+    },
+    {
+      id: "P-06",
+      name: "lgmenubar",
+      tech: "Swift",
+      x: 752,
+      y: 350,
+      url: "https://github.com/arthuralvesdev/lgmenubar",
+      category: "automation",
+      featured: false,
+      visibility: "public",
+      status: { en: "Open source", pt: "Código aberto" },
+      description: {
+        en: "Native menu bar remote for LG webOS TVs on Linux and macOS.",
+        pt: "Controle remoto nativo na barra de menu para TVs LG com webOS no Linux e macOS."
+      },
+      highlights: {
+        en: [
+          "Lightweight menu bar utility for controlling volume, power, and inputs without leaving the keyboard.",
+          "Complements lgcontrolapp by bringing local network TV control straight to the desktop bar."
+        ],
+        pt: [
+          "Utilitário leve na barra de menu para controlar volume, energia e entradas sem sair do teclado.",
+          "Complementa o lgcontrolapp levando o controle via rede local direto para a barra do sistema."
+        ]
+      }
+    },
+    {
+      id: "P-07",
+      name: "investvision",
+      tech: "React Native · Expo",
+      x: 310,
+      y: 388,
+      url: "https://github.com/arthuralvesdev/investvision",
+      category: "mobile",
+      featured: false,
+      visibility: "public",
+      status: { en: "Open source", pt: "Código aberto" },
+      description: {
+        en: "Mobile app for tracking personal investments, with portfolio summaries, return calculations, charts, and local persistence.",
+        pt: "Aplicativo mobile para acompanhar investimentos pessoais, com resumo da carteira, cálculos de rentabilidade, gráficos e persistência local."
+      },
+      highlights: {
+        en: [
+          "Consolidates asset positions, return metrics, and visual breakdowns on-device.",
+          "Uses local persistence so portfolio data remains available offline."
+        ],
+        pt: [
+          "Consolida posições de ativos, métricas de rentabilidade e gráficos diretamente no dispositivo.",
+          "Usa persistência local para manter os dados da carteira disponíveis mesmo offline."
+        ]
+      }
+    },
+    {
+      id: "P-08",
+      name: "DataInvestidores",
+      tech: "Python · Data Analysis",
+      x: 875,
+      y: 295,
+      url: "https://github.com/arthuralvesdev/DataInvestidores",
+      category: "study",
+      featured: false,
+      visibility: "public",
+      status: { en: "Study project", pt: "Projeto de estudo" },
+      description: {
+        en: "Python analysis of Brazilian market and Treasury Direct investor data, producing financial dashboards and written summaries.",
+        pt: "Análise em Python de dados do mercado brasileiro e de investidores do Tesouro Direto, com geração de painéis e resumos."
+      },
+      highlights: {
+        en: [
+          "Explores public Brazilian Treasury Direct datasets with reproducible Python notebooks and scripts.",
+          "Generates visual summaries highlighting investor profile distribution and historical trends."
+        ],
+        pt: [
+          "Explora bases públicas do Tesouro Direto com scripts e notebooks reproduzíveis em Python.",
+          "Gera resumos visuais destacando distribuição de perfis de investidores e tendências históricas."
+        ]
+      }
+    },
+    {
+      id: "P-09",
+      name: "clone-tabnews",
+      tech: "Next.js · React",
+      x: 205,
+      y: 290,
+      url: "https://github.com/arthuralvesdev/clone-tabnews",
+      category: "study",
+      featured: false,
+      visibility: "public",
+      status: { en: "Study project", pt: "Projeto de estudo" },
+      description: {
+        en: "A Next.js and React learning project based on the TabNews publishing platform.",
+        pt: "Projeto de estudo com Next.js e React inspirado na plataforma de publicação TabNews."
+      },
+      highlights: {
+        en: [
+          "Built end-to-end with incremental commits, migrations, and automated integration tests.",
+          "Focused on software engineering fundamentals: architecture, environments, and testing discipline."
+        ],
+        pt: [
+          "Construído de ponta a ponta com commits incrementais, migrações e testes de integração automatizados.",
+          "Focado em fundamentos de engenharia de software: arquitetura, ambientes e disciplina de testes."
+        ]
+      }
+    },
+    {
+      id: "P-10",
+      name: "7cantos-app",
+      tech: "PHP · Laravel",
+      x: 655,
+      y: 425,
+      url: "https://github.com/arthuralvesdev/7cantos-app",
+      category: "study",
+      featured: false,
+      visibility: "public",
+      status: { en: "Study project", pt: "Projeto de estudo" },
+      description: {
+        en: "Laravel web application built with PHP, Blade templates, and a Vite-powered frontend.",
+        pt: "Aplicação web Laravel desenvolvida com PHP, templates Blade e frontend integrado ao Vite."
+      },
+      highlights: {
+        en: [
+          "Server-rendered Laravel application structured around MVC conventions and Blade views.",
+          "Uses Vite asset bundling for a clean separation between backend routes and frontend styling."
+        ],
+        pt: [
+          "Aplicação Laravel renderizada no servidor seguindo convenções MVC e views Blade.",
+          "Utiliza empacotamento com Vite para manter separação limpa entre rotas backend e estilos."
+        ]
       }
     }
   ],
@@ -125,7 +327,7 @@ window.PORTFOLIO_DATA = {
       heroEyebrow: "SOFTWARE ENGINEER / CEARÁ, BR", heroTitleA: "Build with", heroTitleB: "intent.", heroLede: "I build dependable backend systems and bring a quality engineer’s eye to every edge case.", exploreWork: "Explore selected work", heroAside: "A practical map of the systems I build, the tools I trust, and the way I approach engineering.", locationLabel: "CURRENT POSITION", locationValue: "Ceará, Brasil",
       mapTitle: "Topographic map of Arthur Alves’ engineering portfolio", mapDescription: "An interactive contour map with markers for the home location and selected projects.", mapHomeLabel: "HOME / CEARÁ", mapHome: "home", mapCaption: "PROJECT TERRAIN / CEARÁ, BRASIL", mapLive: "LIVE SURVEY", mapLayers: "MAP LAYERS", layerProjects: "Projects", layerLinks: "Links", layerContours: "Contours", layerGraticule: "Graticule", legendHome: "HOME", legendProject: "PROJECT", readoutLat: "LAT", readoutLon: "LON", readoutElev: "ELEV", readoutNear: "NEAR", mapHover: "MOVE YOUR CURSOR ACROSS THE SURVEY",
       layer01: "LAYER 01", layer02: "LAYER 02", layer03: "LAYER 03", layer04: "LAYER 04", principleLabel: "PRINCIPLE / 01", referenceLabel: "REF", trackBackendLabel: "BACKEND", trackQualityLabel: "QUALITY",
-      projectsOverline: "SELECTED REPOSITORIES / 08 RECORDS", projectsTitle: "Projects", projectsIntro: "Small tools and full systems, built to solve a real problem.", colId: "ID", colName: "Name", colTech: "Primary tech", colDescription: "Description", colLink: "Open repository", projectsNote: "PROJECT MARKERS ARE LINKED TO REPOSITORIES", allRepos: "View all repositories", openProject: "Open repository",
+      projectsOverlinePrefix: "SELECTED PROJECTS", projectsOverlineUnit: "RECORDS", projectsTitle: "Projects", projectsIntro: "Products, automation tools, and study projects, built to solve real problems.", featuredLabel: "FEATURED CASE STUDIES", featuredSub: "PRODUCTS & AUTOMATION", colId: "ID", colName: "Name", colTech: "Primary tech", colDescription: "Description", colLink: "Open project", projectsNote: "PUBLIC PROJECTS OPEN REPOSITORIES · PRIVATE PROJECTS OPEN FIELD DOSSIERS", allRepos: "View all repositories", openProject: "Open repository", openDossier: "Open Field Dossier", dossierKicker: "FIELD DOSSIER", dossierCloseAria: "Close field dossier", dossierHighlights: "KEY HIGHLIGHTS", dossierOpenRepo: "Open repository on GitHub", dossierDiscuss: "Discuss architecture", dossierPrivateNote: "Source code is private. This dossier highlights architecture, scope, and quality practices without exposing proprietary code.", visibilityPublic: "PUBLIC", visibilityPrivate: "PRIVATE", catProduct: "Product", catAutomation: "Automation", catMobile: "Mobile", catStudy: "Study",
       experienceOverline: "ENGINEERING PRACTICE / TWO TRACKS", experienceTitle: "Experience & skills", experienceIntro: "A backend engineering focus, strengthened by a quality-first foundation.", skillsMatrix: "SKILLS MATRIX", skillsIndex: "INDEX / 04 GROUPS", experienceNote: "Focus areas are listed without employer or date claims. Specific roles can be added when ready.",
       setupOverline: "TOOLS & OPERATING ENVIRONMENT", setupTitle: "Stack & setup", setupIntro: "A dependable workstation and a lab for learning beyond the application.", philosophy: "Build it to work. Test it to break. Improve it to last.", philosophyCaption: "QUALITY IS A DESIGN INPUT, NOT A FINAL CHECKBOX.",
       contactOverline: "OPEN CHANNELS / CEARÁ, BRASIL", contactTitle: "Contact", contactIntro: "For thoughtful conversations about backend, testing, or systems.", copyEmailAria: "Copy email address", footerLine: "BUILT WITH CURIOSITY / TESTED WITH INTENT", backTop: "BACK TO TOP", footerLocation: "CEARÁ, BRASIL · 03.7319°S 38.5267°W", footerEdition: "FIELD NOTES / EDITION 01"
@@ -135,7 +337,7 @@ window.PORTFOLIO_DATA = {
       heroEyebrow: "ENGENHARIA DE SOFTWARE / CEARÁ, BR", heroTitleA: "Construir com", heroTitleB: "intenção.", heroLede: "Construo sistemas backend confiáveis e levo o olhar da engenharia de qualidade a cada caso de borda.", exploreWork: "Conheça projetos selecionados", heroAside: "Um mapa prático dos sistemas que construo, das ferramentas em que confio e de como abordo engenharia.", locationLabel: "POSIÇÃO ATUAL", locationValue: "Ceará, Brasil",
       mapTitle: "Mapa topográfico do portfólio de engenharia de Arthur Alves", mapDescription: "Mapa interativo com curvas de nível e marcadores para a base e projetos selecionados.", mapHomeLabel: "BASE / CEARÁ", mapHome: "base", mapCaption: "TERRENO DE PROJETOS / CEARÁ, BRASIL", mapLive: "LEVANTAMENTO AO VIVO", mapLayers: "CAMADAS DO MAPA", layerProjects: "Projetos", layerLinks: "Conexões", layerContours: "Curvas de nível", layerGraticule: "Grade cartográfica", legendHome: "BASE", legendProject: "PROJETO", readoutLat: "LAT", readoutLon: "LON", readoutElev: "ALT", readoutNear: "PERTO", mapHover: "MOVA O CURSOR PELO MAPA",
       layer01: "CAMADA 01", layer02: "CAMADA 02", layer03: "CAMADA 03", layer04: "CAMADA 04", principleLabel: "PRINCÍPIO / 01", referenceLabel: "REF", trackBackendLabel: "BACKEND", trackQualityLabel: "QUALIDADE",
-      projectsOverline: "REPOSITÓRIOS SELECIONADOS / 08 REGISTROS", projectsTitle: "Projetos", projectsIntro: "Ferramentas pequenas e sistemas completos, feitos para resolver problemas reais.", colId: "ID", colName: "Nome", colTech: "Tecnologia principal", colDescription: "Descrição", colLink: "Abrir repositório", projectsNote: "MARCADORES DO MAPA ABREM OS REPOSITÓRIOS", allRepos: "Ver todos os repositórios", openProject: "Abrir repositório",
+      projectsOverlinePrefix: "PROJETOS SELECIONADOS", projectsOverlineUnit: "REGISTROS", projectsTitle: "Projetos", projectsIntro: "Produtos, ferramentas de automação e projetos de estudo feitos para resolver problemas reais.", featuredLabel: "ESTUDOS DE CASO EM DESTAQUE", featuredSub: "PRODUTOS E AUTOMAÇÃO", colId: "ID", colName: "Nome", colTech: "Tecnologia principal", colDescription: "Descrição", colLink: "Abrir projeto", projectsNote: "PROJETOS PÚBLICOS ABREM O REPOSITÓRIO · PRIVADOS ABREM O DOSSIÊ DE CAMPO", allRepos: "Ver todos os repositórios", openProject: "Abrir repositório", openDossier: "Abrir Dossiê de Campo", dossierKicker: "DOSSIÊ DE CAMPO", dossierCloseAria: "Fechar dossiê de campo", dossierHighlights: "DESTAQUES TÉCNICOS", dossierOpenRepo: "Abrir repositório no GitHub", dossierDiscuss: "Conversar sobre a arquitetura", dossierPrivateNote: "O código-fonte é privado. Este dossiê resume arquitetura, escopo e práticas de qualidade sem expor código proprietário.", visibilityPublic: "PÚBLICO", visibilityPrivate: "PRIVADO", catProduct: "Produto", catAutomation: "Automação", catMobile: "Mobile", catStudy: "Estudo",
       experienceOverline: "PRÁTICA DE ENGENHARIA / DUAS FRENTES", experienceTitle: "Experiência e habilidades", experienceIntro: "Foco em engenharia backend, reforçado por uma base voltada à qualidade.", skillsMatrix: "MATRIZ DE HABILIDADES", skillsIndex: "ÍNDICE / 04 GRUPOS", experienceNote: "As frentes de atuação aparecem sem atribuir empresas ou datas. Cargos específicos podem ser adicionados quando estiverem prontos.",
       setupOverline: "FERRAMENTAS E AMBIENTE OPERACIONAL", setupTitle: "Stack e setup", setupIntro: "Uma estação confiável e um laboratório para aprender além da aplicação.", philosophy: "Faça funcionar. Teste até quebrar. Melhore para durar.", philosophyCaption: "QUALIDADE É UM CRITÉRIO DE DESIGN, NÃO UMA ÚLTIMA CAIXA A MARCAR.",
       contactOverline: "CANAIS ABERTOS / CEARÁ, BRASIL", contactTitle: "Contato", contactIntro: "Para boas conversas sobre backend, testes ou sistemas.", copyEmailAria: "Copiar endereço de email", footerLine: "FEITO COM CURIOSIDADE / TESTADO COM INTENÇÃO", backTop: "VOLTAR AO TOPO", footerLocation: "CEARÁ, BRASIL · 03.7319°S 38.5267°W", footerEdition: "NOTAS DE CAMPO / EDIÇÃO 01"
