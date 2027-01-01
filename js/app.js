@@ -3,6 +3,7 @@
   const languages = data.translations;
   const languageButtons = [...document.querySelectorAll("[data-language]")];
   const tableBody = document.querySelector("#project-rows");
+  const filterBar = document.querySelector("#project-filters");
   const featuredGrid = document.querySelector("#featured-grid");
   const projectsOverline = document.querySelector("#projects-overline");
   const dossierModal = document.querySelector("#dossier-modal");
@@ -15,16 +16,26 @@
   const routesLayer = map.querySelector("[data-map-layer='links']");
   const projectsLayer = map.querySelector("[data-map-layer='projects']");
   const nearOutput = document.querySelector("#readout-near");
-  let language = "en";
+  function detectInitialLanguage() {
+    try {
+      const param = new URLSearchParams(window.location.search).get("lang");
+      if (param === "en" || param === "pt") return param;
+    } catch (_) {}
+    try {
+      const saved = localStorage.getItem("arthur-portfolio-language");
+      if (saved === "en" || saved === "pt") return saved;
+    } catch (_) {
+      // Language still works in private browsing modes that block storage.
+    }
+    const browserLang = (navigator.language || "").toLowerCase();
+    return browserLang.startsWith("pt") ? "pt" : "en";
+  }
+
+  let language = detectInitialLanguage();
+  let activeCategory = "all";
+  let highlightedProjectId = null;
   let activeDossierId = null;
   let lastDossierTrigger = null;
-
-  try {
-    const saved = localStorage.getItem("arthur-portfolio-language");
-    if (saved === "en" || saved === "pt") language = saved;
-  } catch (_) {
-    // Language still works in private browsing modes that block storage.
-  }
 
   const tr = (key) => languages[language][key] || key;
   const localized = (value) => typeof value === "string" ? value : value[language];
@@ -34,10 +45,58 @@
   };
   const visibilityLabel = (visibility) => tr(visibility === "private" ? "visibilityPrivate" : "visibilityPublic");
   const padCount = (count) => String(count).padStart(2, "0");
+  const filteredProjects = () => activeCategory === "all"
+    ? data.projects
+    : data.projects.filter((project) => project.category === activeCategory);
 
-  function updateProjectsOverline(count = data.projects.length) {
-    if (projectsOverline) {
-      projectsOverline.textContent = `${tr("projectsOverlinePrefix")} / ${padCount(count)} ${tr("projectsOverlineUnit")}`;
+  function updateProjectsOverline(visibleCount = data.projects.length) {
+    if (!projectsOverline) return;
+    const total = data.projects.length;
+    projectsOverline.textContent = activeCategory === "all"
+      ? `${tr("projectsOverlinePrefix")} / ${padCount(total)} ${tr("projectsOverlineUnit")}`
+      : `${tr("projectsOverlinePrefix")} / ${padCount(visibleCount)} ${tr("projectsOverlineOf")} ${padCount(total)} ${tr("projectsOverlineUnit")}`;
+  }
+
+  function renderFilterChips() {
+    if (!filterBar || !data.projectCategories) return;
+    filterBar.innerHTML = data.projectCategories.map((cat) => {
+      const count = cat.key === "all"
+        ? data.projects.length
+        : data.projects.filter((p) => p.category === cat.key).length;
+      return `<button type="button" class="filter-chip" data-filter-category="${cat.key}" aria-pressed="${String(activeCategory === cat.key)}">
+        <span>${localized(cat.label)}</span><span class="filter-count">${padCount(count)}</span>
+      </button>`;
+    }).join("");
+  }
+
+  function syncMapFilter() {
+    const visibleIds = new Set(filteredProjects().map((p) => p.id));
+    projectsLayer.querySelectorAll("[data-project-id]").forEach((pin) => {
+      const hidden = !visibleIds.has(pin.dataset.projectId);
+      pin.classList.toggle("is-filtered-out", hidden);
+      pin.setAttribute("tabindex", hidden ? "-1" : "0");
+    });
+    routesLayer.querySelectorAll("[data-route-id]").forEach((route) => {
+      route.classList.toggle("is-filtered-out", !visibleIds.has(route.dataset.routeId));
+    });
+  }
+
+  function setHighlightedProject(projectId) {
+    highlightedProjectId = projectId;
+    tableBody.querySelectorAll("tr[data-project-row]").forEach((row) => {
+      row.classList.toggle("is-highlighted", Boolean(projectId) && row.dataset.projectRow === projectId);
+    });
+    projectsLayer.querySelectorAll("[data-project-id]").forEach((pin) => {
+      pin.classList.toggle("is-highlighted", Boolean(projectId) && pin.dataset.projectId === projectId);
+    });
+    routesLayer.querySelectorAll("[data-route-id]").forEach((route) => {
+      route.classList.toggle("is-highlighted", Boolean(projectId) && route.dataset.routeId === projectId);
+    });
+    if (projectId) {
+      const project = data.projects.find((p) => p.id === projectId);
+      if (project && nearOutput) nearOutput.textContent = project.name;
+    } else if (nearOutput) {
+      nearOutput.textContent = tr("mapHome");
     }
   }
 
@@ -64,9 +123,16 @@
   }
 
   function renderProjects() {
-    updateProjectsOverline(data.projects.length);
+    const list = filteredProjects();
+    updateProjectsOverline(list.length);
     renderFeaturedProjects();
-    tableBody.innerHTML = data.projects.map((project) => {
+    renderFilterChips();
+    syncMapFilter();
+    if (!list.length) {
+      tableBody.innerHTML = `<tr class="projects-empty-row"><td colspan="5">${tr("projectsEmpty")}</td></tr>`;
+      return;
+    }
+    tableBody.innerHTML = list.map((project) => {
       const isPrivate = project.visibility === "private" || !project.url;
       const nameControl = isPrivate
         ? `<button type="button" class="project-name project-name-btn" data-open-dossier="${project.id}">${project.name}<span aria-hidden="true">→</span></button>`
@@ -88,6 +154,7 @@
         <td data-label="${tr("colLink")}">${actionControl}</td>
       </tr>`;
     }).join("");
+    if (highlightedProjectId) setHighlightedProject(highlightedProjectId);
   }
 
   function renderDossierContent(project) {
@@ -113,9 +180,13 @@
       privacyNote.hidden = true;
     }
     const foot = document.querySelector("#dossier-foot");
-    foot.innerHTML = project.url
+    const primaryAction = project.url
       ? `<a class="dossier-primary-btn" href="${project.url}" target="_blank" rel="noreferrer">${tr("dossierOpenRepo")} <span aria-hidden="true">↗</span></a>`
       : `<a class="dossier-primary-btn" href="#contact" data-close-dossier>${tr("dossierDiscuss")} <span aria-hidden="true">↗</span></a>`;
+    foot.innerHTML = `
+      <button type="button" class="dossier-secondary-btn" data-jump-project="${project.id}">${tr("dossierLocateRow")} ↓</button>
+      ${primaryAction}
+    `;
   }
 
   function openDossier(projectId, triggerEl) {
@@ -153,17 +224,12 @@
       const route = document.createElementNS("http://www.w3.org/2000/svg", "path");
       route.setAttribute("d", `M501 264 Q ${(501 + project.x) / 2 + 20} ${(264 + project.y) / 2 - 24} ${project.x} ${project.y}`);
       route.setAttribute("class", "map-route");
+      route.setAttribute("data-route-id", project.id);
       routesLayer.append(route);
 
       const pin = document.createElementNS("http://www.w3.org/2000/svg", "a");
-      if (project.url) {
-        pin.setAttribute("href", project.url);
-        pin.setAttribute("target", "_blank");
-        pin.setAttribute("rel", "noreferrer");
-      } else {
-        pin.setAttribute("href", `#dossier-${project.id}`);
-        pin.setAttribute("data-open-dossier", project.id);
-      }
+      pin.setAttribute("href", project.url || `#dossier-${project.id}`);
+      pin.setAttribute("data-open-dossier", project.id);
       pin.setAttribute("class", "map-pin");
       pin.setAttribute("data-project-id", project.id);
       pin.setAttribute("aria-label", `${project.id}: ${project.name}`);
@@ -196,6 +262,31 @@
         <h3>${localized(track.title)}</h3><p>${localized(track.body)}</p>
         <div class="track-tags">${track.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
       </article>`).join("");
+  }
+
+  function renderTimeline() {
+    const timeline = document.querySelector("#experience-timeline");
+    if (!timeline || !data.experience) return;
+    timeline.innerHTML = data.experience.map((item) => `
+      <li class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-index">${item.index}</span>
+          <span class="timeline-period">${localized(item.period)}</span>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-head">
+            <h3>${localized(item.role)}</h3>
+            <span class="timeline-scope">${localized(item.scope)}</span>
+          </div>
+          <p>${localized(item.summary)}</p>
+          <ul>${item.highlights[language].map((point) => `<li>${point}</li>`).join("")}</ul>
+        </div>
+      </li>`).join("");
+  }
+
+  function updateCvLink() {
+    const cvLink = document.querySelector("#cv-link");
+    if (cvLink) cvLink.setAttribute("href", `cv.html?lang=${language}`);
   }
 
   function renderSkills() {
@@ -266,7 +357,7 @@
     }
   }
 
-  function setLanguage(nextLanguage) {
+  function setLanguage(nextLanguage, syncUrl = false) {
     language = nextLanguage;
     document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
     document.querySelectorAll("[data-i18n]").forEach((node) => {
@@ -276,10 +367,32 @@
       node.setAttribute("aria-label", tr(node.dataset.i18nAria));
     });
     document.title = tr("docTitle");
+    const desc = tr("metaDescription");
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", desc);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", tr("docTitle"));
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", desc);
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute("content", language === "pt" ? "pt_BR" : "en_US");
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute("content", tr("docTitle"));
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute("content", desc);
+    if (syncUrl && window.history?.replaceState) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", language);
+        window.history.replaceState(null, "", url.toString());
+      } catch (_) {}
+    }
     languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
     renderProjects();
     renderTracks();
+    renderTimeline();
     renderSkills();
+    updateCvLink();
     renderSetup();
     renderContacts();
     updateCopyButton();
@@ -308,13 +421,67 @@
   }
   if (dossierModal) {
     dossierModal.addEventListener("click", (event) => {
-      if (event.target === dossierModal) closeDossier();
+      if (event.target === dossierModal) {
+        closeDossier();
+        return;
+      }
+      const jumpBtn = event.target.closest("[data-jump-project]");
+      if (jumpBtn) {
+        const id = jumpBtn.dataset.jumpProject;
+        closeDossier();
+        let row = tableBody.querySelector(`tr[data-project-row="${id}"]`);
+        if (!row && activeCategory !== "all") {
+          activeCategory = "all";
+          renderProjects();
+          row = tableBody.querySelector(`tr[data-project-row="${id}"]`);
+        }
+        if (row) {
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+          setHighlightedProject(id);
+        }
+      }
     });
     dossierModal.addEventListener("cancel", (event) => {
       event.preventDefault();
       closeDossier();
     });
   }
+
+  if (filterBar) {
+    filterBar.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-filter-category]");
+      if (!chip) return;
+      activeCategory = chip.dataset.filterCategory;
+      highlightedProjectId = null;
+      renderProjects();
+    });
+  }
+
+  tableBody.addEventListener("pointerover", (event) => {
+    const row = event.target.closest("tr[data-project-row]");
+    if (row) setHighlightedProject(row.dataset.projectRow);
+  });
+  tableBody.addEventListener("pointerleave", () => setHighlightedProject(null));
+  tableBody.addEventListener("focusin", (event) => {
+    const row = event.target.closest("tr[data-project-row]");
+    if (row) setHighlightedProject(row.dataset.projectRow);
+  });
+  tableBody.addEventListener("focusout", (event) => {
+    if (!tableBody.contains(event.relatedTarget)) setHighlightedProject(null);
+  });
+
+  projectsLayer.addEventListener("pointerover", (event) => {
+    const pin = event.target.closest(".map-pin[data-project-id]");
+    if (pin && !pin.classList.contains("is-filtered-out")) setHighlightedProject(pin.dataset.projectId);
+  });
+  projectsLayer.addEventListener("pointerleave", () => setHighlightedProject(null));
+  projectsLayer.addEventListener("focusin", (event) => {
+    const pin = event.target.closest(".map-pin[data-project-id]");
+    if (pin && !pin.classList.contains("is-filtered-out")) setHighlightedProject(pin.dataset.projectId);
+  });
+  projectsLayer.addEventListener("focusout", (event) => {
+    if (!projectsLayer.contains(event.relatedTarget)) setHighlightedProject(null);
+  });
 
   const layerMap = { projects: projectsLayer, links: routesLayer, contours: map.querySelector(".contour-layer"), graticule: map.querySelector(".graticule-layer") };
   document.querySelectorAll("[data-layer-toggle]").forEach((input) => {
@@ -413,7 +580,7 @@
     }
   }
 
-  languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+  languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language, true)));
   document.querySelector("#year").textContent = String(new Date().getFullYear());
   renderMapPins();
   setLanguage(language);

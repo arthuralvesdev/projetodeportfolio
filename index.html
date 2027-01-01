@@ -6,6 +6,50 @@
     <meta name="theme-color" content="#090d12">
     <meta name="description" content="Arthur Alves — .NET backend developer and quality-minded software engineer in Ceará, Brazil.">
     <title>Arthur Alves — Engineering field notes</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="canonical" href="https://arthuralvesdev.github.io/projetodeportfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arthur Alves — Engineering field notes">
+    <meta property="og:url" content="https://arthuralvesdev.github.io/projetodeportfolio/">
+    <meta property="og:title" content="Arthur Alves — Engineering field notes">
+    <meta property="og:description" content="Arthur Alves — .NET backend developer and quality-minded software engineer in Ceará, Brazil.">
+    <meta property="og:image" content="https://arthuralvesdev.github.io/projetodeportfolio/assets/og-image.svg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Arthur Alves — Engineering field notes">
+    <meta name="twitter:description" content="Arthur Alves — .NET backend developer and quality-minded software engineer in Ceará, Brazil.">
+    <meta name="twitter:image" content="https://arthuralvesdev.github.io/projetodeportfolio/assets/og-image.svg">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Arthur Alves",
+        "jobTitle": ".NET Backend Developer & Software Quality Engineer",
+        "url": "https://arthuralvesdev.github.io/projetodeportfolio/",
+        "email": "mailto:contatoarthuralves@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Ceará",
+          "addressCountry": "BR"
+        },
+        "sameAs": [
+          "https://github.com/arthuralvesdev",
+          "https://linkedin.com/in/arthur-alves-435a05177",
+          "https://t.me/DevArthur"
+        ],
+        "knowsAbout": [
+          "C#",
+          ".NET",
+          "ASP.NET Core",
+          "Software Quality Engineering",
+          "Playwright",
+          "API Testing",
+          "Docker",
+          "Linux"
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -143,16 +187,25 @@
         <div class="section-heading"><div class="section-number orange" data-i18n="layer01">LAYER 01</div><div class="section-title-block"><div class="section-overline" id="projects-overline">SELECTED PROJECTS / 10 RECORDS</div><h2 id="projects-title" data-i18n="projectsTitle">Projects</h2><p data-i18n="projectsIntro">Products, automation tools, and study projects, built to solve real problems.</p></div><div class="heading-mark orange-mark">↘</div></div>
         <div class="featured-header"><span class="mono-label" data-i18n="featuredLabel">FEATURED CASE STUDIES</span><span class="thin-rule"></span><span class="mono-label muted" data-i18n="featuredSub">PRODUCTS &amp; AUTOMATION</span></div>
         <div class="featured-grid" id="featured-grid"></div>
+        <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by category" data-i18n-aria="projectsFilterAria"></div>
         <div class="table-wrap"><table class="project-table"><thead><tr><th data-i18n="colId">ID</th><th data-i18n="colName">Name</th><th data-i18n="colTech">Primary tech</th><th data-i18n="colDescription">Description</th><th><span class="sr-only" data-i18n="colLink">Link</span>↗</th></tr></thead><tbody id="project-rows"></tbody></table></div>
-        <div class="section-footnote"><span><i class="footnote-dot"></i><span data-i18n="projectsNote">PUBLIC PROJECTS OPEN REPOSITORIES · PRIVATE PROJECTS OPEN FIELD DOSSIERS</span></span><a href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="allRepos">View all repositories</span><span>↗</span></a></div>
+        <div class="section-footnote"><span><i class="footnote-dot"></i><span data-i18n="projectsNote">CLICK ANY MAP PIN TO OPEN ITS FIELD DOSSIER BEFORE LEAVING THE SITE</span></span><a href="https://github.com/arthuralvesdev?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="allRepos">View all repositories</span><span>↗</span></a></div>
       </section>
 
       <section class="layer-section wrap experience-section" id="experience" aria-labelledby="experience-title">
-        <div class="section-heading"><div class="section-number green" data-i18n="layer02">LAYER 02</div><div class="section-title-block"><div class="section-overline" data-i18n="experienceOverline">ENGINEERING PRACTICE / TWO TRACKS</div><h2 id="experience-title" data-i18n="experienceTitle">Experience &amp; skills</h2><p data-i18n="experienceIntro">A backend engineering focus, strengthened by a quality-first foundation.</p></div><div class="heading-mark green-mark">⌁</div></div>
+        <div class="section-heading"><div class="section-number green" data-i18n="layer02">LAYER 02</div><div class="section-title-block"><div class="section-overline" data-i18n="experienceOverline">ENGINEERING PRACTICE / TRAJECTORY &amp; TRACKS</div><h2 id="experience-title" data-i18n="experienceTitle">Experience &amp; skills</h2><p data-i18n="experienceIntro">A backend engineering focus, strengthened by a quality-first foundation.</p></div><div class="heading-mark green-mark">⌁</div></div>
         <div class="track-grid" id="track-grid"></div>
+        <div class="skills-header"><span class="mono-label" data-i18n="timelineLabel">EXPERIENCE TIMELINE</span><span class="thin-rule"></span><span class="mono-label muted" data-i18n="timelineSub">03 STAGES</span></div>
+        <ol class="timeline-list" id="experience-timeline"></ol>
         <div class="skills-header"><span class="mono-label" data-i18n="skillsMatrix">SKILLS MATRIX</span><span class="thin-rule"></span><span class="mono-label muted" data-i18n="skillsIndex">INDEX / 04 GROUPS</span></div>
         <div class="skills-grid" id="skills-grid"></div>
-        <p class="experience-note" data-i18n="experienceNote">Focus areas are listed without employer or date claims. Specific roles can be added when ready.</p>
+        <div class="cv-bar">
+          <div class="cv-bar-copy">
+            <span class="mono-label" data-i18n="cvLabel">CURRICULUM VITAE / EN</span>
+            <p data-i18n="cvHint">Printable, ATS-friendly resume synced with the active language.</p>
+          </div>
+          <a class="cv-button" id="cv-link" href="cv.html?lang=en" target="_blank" rel="noreferrer"><span data-i18n="cvAction">View / Download CV (EN)</span><span aria-hidden="true">↗</span></a>
+        </div>
       </section>
 
       <section class="layer-section wrap setup-section" id="setup" aria-labelledby="setup-title">
