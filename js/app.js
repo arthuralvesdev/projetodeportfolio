@@ -16,18 +16,26 @@
   const routesLayer = map.querySelector("[data-map-layer='links']");
   const projectsLayer = map.querySelector("[data-map-layer='projects']");
   const nearOutput = document.querySelector("#readout-near");
-  let language = "en";
+  function detectInitialLanguage() {
+    try {
+      const param = new URLSearchParams(window.location.search).get("lang");
+      if (param === "en" || param === "pt") return param;
+    } catch (_) {}
+    try {
+      const saved = localStorage.getItem("arthur-portfolio-language");
+      if (saved === "en" || saved === "pt") return saved;
+    } catch (_) {
+      // Language still works in private browsing modes that block storage.
+    }
+    const browserLang = (navigator.language || "").toLowerCase();
+    return browserLang.startsWith("pt") ? "pt" : "en";
+  }
+
+  let language = detectInitialLanguage();
   let activeCategory = "all";
   let highlightedProjectId = null;
   let activeDossierId = null;
   let lastDossierTrigger = null;
-
-  try {
-    const saved = localStorage.getItem("arthur-portfolio-language");
-    if (saved === "en" || saved === "pt") language = saved;
-  } catch (_) {
-    // Language still works in private browsing modes that block storage.
-  }
 
   const tr = (key) => languages[language][key] || key;
   const localized = (value) => typeof value === "string" ? value : value[language];
@@ -324,7 +332,7 @@
     }
   }
 
-  function setLanguage(nextLanguage) {
+  function setLanguage(nextLanguage, syncUrl = false) {
     language = nextLanguage;
     document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
     document.querySelectorAll("[data-i18n]").forEach((node) => {
@@ -334,6 +342,26 @@
       node.setAttribute("aria-label", tr(node.dataset.i18nAria));
     });
     document.title = tr("docTitle");
+    const desc = tr("metaDescription");
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", desc);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", tr("docTitle"));
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", desc);
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute("content", language === "pt" ? "pt_BR" : "en_US");
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute("content", tr("docTitle"));
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute("content", desc);
+    if (syncUrl && window.history?.replaceState) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", language);
+        window.history.replaceState(null, "", url.toString());
+      } catch (_) {}
+    }
     languageButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
     renderProjects();
     renderTracks();
@@ -525,7 +553,7 @@
     }
   }
 
-  languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
+  languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language, true)));
   document.querySelector("#year").textContent = String(new Date().getFullYear());
   renderMapPins();
   setLanguage(language);
