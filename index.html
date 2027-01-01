@@ -20,7 +20,7 @@
         <span class="brand-mark">AA</span>
         <span class="brand-label"><strong>ARTHUR ALVES</strong><small data-i18n="headerKicker">FIELD NOTES / 01</small></span>
       </a>
-      <nav class="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation" data-i18n-aria="navAria">
         <a href="#projects"><span>01</span><span data-i18n="navProjects">Projects</span></a>
         <a href="#experience"><span>02</span><span data-i18n="navExperience">Experience</span></a>
         <a href="#setup"><span>03</span><span data-i18n="navSetup">Setup</span></a>
@@ -33,6 +33,9 @@
           <span>/</span>
           <button type="button" data-language="pt" aria-pressed="false">PT</button>
         </div>
+        <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation menu">
+          <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
       </div>
     </header>
 
@@ -57,7 +60,8 @@
       <section class="map-section wrap" aria-label="Interactive project map">
         <div class="map-topline"><div><span class="map-tag">FIG. 01</span><span data-i18n="mapCaption">PROJECT TERRAIN / CEARÁ, BRASIL</span></div><span class="map-live"><i></i><span data-i18n="mapLive">LIVE SURVEY</span></span></div>
         <div class="map-frame" id="map-frame" aria-label="Interactive project map" data-i18n-aria="mapAria">
-          <svg id="terrain-map" viewBox="0 0 1000 520" role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid slice">
+          <div class="map-viewport" id="map-viewport">
+          <svg id="terrain-map" viewBox="0 0 1000 520" role="img" aria-labelledby="map-title map-desc" preserveAspectRatio="xMidYMid meet">
             <title id="map-title" data-i18n="mapTitle">Topographic map of Arthur Alves’ engineering portfolio</title>
             <desc id="map-desc" data-i18n="mapDescription">An interactive contour map with markers for the home location and selected projects.</desc>
             <defs>
@@ -114,6 +118,7 @@
             <text class="map-coordinate" x="30" y="35">03°43′55″S / 038°31′36″W</text>
             <text class="map-coordinate map-coordinate-right" x="970" y="35" text-anchor="end">N  ↑</text>
           </svg>
+          </div>
           <div class="map-control-panel">
             <span class="panel-title" data-i18n="mapLayers">MAP LAYERS</span>
             <label><input type="checkbox" data-layer-toggle="projects" checked><span class="toggle-box"></span><span data-i18n="layerProjects">Projects</span></label>
@@ -130,6 +135,7 @@
             <div><span data-i18n="readoutNear">NEAR</span><strong id="readout-near">home</strong></div>
           </div>
           <div class="map-hover-note" data-i18n="mapHover">MOVE YOUR CURSOR ACROSS THE SURVEY</div>
+          <div class="map-pan-hint" data-i18n="mapPanHint">SWIPE HORIZONTALLY TO EXPLORE ALL PINS</div>
         </div>
       </section>
 

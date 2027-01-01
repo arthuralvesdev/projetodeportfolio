@@ -9,6 +9,9 @@
   const dossierClose = document.querySelector("#dossier-close");
   const map = document.querySelector("#terrain-map");
   const mapFrame = document.querySelector("#map-frame");
+  const mapViewport = document.querySelector("#map-viewport");
+  const menuToggle = document.querySelector("#menu-toggle");
+  const mainNav = document.querySelector("#main-nav");
   const routesLayer = map.querySelector("[data-map-layer='links']");
   const projectsLayer = map.querySelector("[data-map-layer='projects']");
   const nearOutput = document.querySelector("#readout-near");
@@ -280,6 +283,7 @@
     renderSetup();
     renderContacts();
     updateCopyButton();
+    updateMenuToggleLabel();
     if (activeDossierId) {
       const current = data.projects.find((item) => item.id === activeDossierId);
       if (current) renderDossierContent(current);
@@ -363,8 +367,55 @@
   mapFrame.addEventListener("pointermove", updateReadout);
   mapFrame.addEventListener("pointerleave", resetReadout);
 
+  function updateMenuToggleLabel() {
+    if (!menuToggle) return;
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-label", tr(isOpen ? "menuCloseAria" : "menuOpenAria"));
+  }
+
+  function setMenuOpen(open, restoreFocus = false) {
+    if (!menuToggle || !mainNav) return;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    mainNav.classList.toggle("is-open", open);
+    updateMenuToggleLabel();
+    if (!open && restoreFocus) menuToggle.focus();
+  }
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const next = menuToggle.getAttribute("aria-expanded") !== "true";
+      setMenuOpen(next);
+    });
+    mainNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false, true);
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (menuToggle.getAttribute("aria-expanded") === "true" && !event.target.closest(".site-header")) {
+        setMenuOpen(false);
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900 && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+      }
+    });
+  }
+
+  function centerMobileMap() {
+    if (!mapViewport) return;
+    if (mapViewport.scrollWidth > mapViewport.clientWidth) {
+      mapViewport.scrollLeft = Math.round((mapViewport.scrollWidth - mapViewport.clientWidth) / 2);
+    }
+  }
+
   languageButtons.forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.language)));
   document.querySelector("#year").textContent = String(new Date().getFullYear());
   renderMapPins();
   setLanguage(language);
+  window.requestAnimationFrame(centerMobileMap);
 })();
